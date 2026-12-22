@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI 人机协作 · 软件开发术语手册</title>
+<style>
+  :root {
+    --bg: #f5f4ef;
+    --panel: #fbfaf6;
+    --card: #ffffff;
+    --text: #1b1b1b;
+    --muted: #6a6a63;
+    --border: #e2dfd6;
+    --accent: #0f766e;
+    --accent-soft: #e3f1ee;
+    --mark: #ffe7a3;
+    --shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131313;
+      --panel: #1a1a1a;
+      --card: #1d1d1d;
+      --text: #e8e8e4;
+      --muted: #9b9b95;
+      --border: #2d2d2d;
+      --accent: #63cfc1;
+      --accent-soft: #17302d;
+      --mark: #5a4a12;
+      --shadow: 0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 56px 24px 28px;
+  }
+  .kicker {
+    font-size: 12.5px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 4.2vw, 42px);
+    line-height: 1.22;
+    letter-spacing: -.01em;
+  }
+  .hero .lead {
+    margin: 0 0 22px;
+    max-width: 720px;
+    font-size: 16.5px;
+    color: var(--muted);
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .stats b { color: var(--text); font-weight: 600; }
+
+  .ideas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .idea {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .idea h3 {
+    margin: 0 0 4px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  .idea p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .idea .n {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- toolbar ---------- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .search-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-box {
+    position: relative;
+    flex: 1;
+  }
+  .search-box input {
+    width: 100%;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 40px 10px 38px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-box .icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 15px;
+    pointer-events: none;
+  }
+  .search-box .kbd {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11.5px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    background: var(--panel);
+    pointer-events: none;
+  }
+  .btn {
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--accent); }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font: inherit;
+    font-size: 13px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .chip:hover { color: var(--text); border-color: var(--accent); }
+  .chip[aria-pressed="true"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .chip .c { opacity: .65; margin-left: 5px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- content ---------- */
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 24px 40px;
+  }
+  .cat {
+    margin-top: 38px;
+    scroll-margin-top: 130px;
+  }
+  .cat-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 4px;
+  }
+  .cat-head .num {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-head h2 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: -.01em;
+  }
+  .cat-head .en {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .cat-head .count {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-intro {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 17px 14px;
+    box-shadow: var(--shadow);
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+    scroll-margin-top: 150px;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  }
+  .card.flash {
+    animation: flash 1.4s ease-out;
+  }
+  @keyframes flash {
+    0% { background: var(--accent-soft); border-color: var(--accent); }
+    100% { background: var(--card); }
+  }
+  .card h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: .01em;
+  }
+  .card .term-en {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: .01em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .card .desc {
+    margin: 9px 0 10px;
+    font-size: 14px;
+    line-height: 1.72;
+  }
+  .card .why {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: var(--muted);
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+  }
+  .card .why b {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--accent);
+    margin-bottom: 1px;
+  }
+  mark {
+    background: var(--mark);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 1px;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .empty strong { color: var(--text); }
+
+  /* ---------- sources ---------- */
+  .sources {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 8px 24px 20px;
+    scroll-margin-top: 130px;
+  }
+  .sources h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+  }
+  .sources .note {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .source-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .source-list li {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+  .source-list li .s-title { font-weight: 600; }
+  .source-list li .s-meta { color: var(--muted); font-size: 12.5px; }
+  .source-list li a { text-decoration: none; word-break: break-all; }
+  .source-list li a:hover { text-decoration: underline; }
+
+  footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 24px 56px;
+    font-size: 12.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    justify-content: space-between;
+  }
+  .to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 36px 16px 20px; }
+    .toolbar-inner, main, .sources, footer { padding-left: 16px; padding-right: 16px; }
+    .search-box .kbd { display: none; }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .toolbar, .to-top { display: none !important; }
+    body { background: #fff; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="kicker">AI × SOFTWARE ENGINEERING · 术语速查</p>
+  <h1>AI 人机协作<br>软件开发术语手册</h1>
+  <p class="lead">你越懂这些词，就越能用更少的话把 AI 拉到同一个频道上：说得出目标，点得中问题，验得了结果。</p>
+  <div class="stats">
+    <span>收录 <b id="stat-terms">—</b> 个术语</span>
+    <span><b>7</b> 个主题</span>
+    <span>含中英文对照 · 简明解释 · 人机协作价值</span>
+    <span>整理日期 2026-12-22</span>
+  </div>
+  <div class="ideas">
+    <div class="idea">
+      <h3><span class="n">01</span>术语是压缩的上下文</h3>
+      <p>说「给我一个垂直切片」，比解释一段话更短、更准，也少占上下文窗口。</p>
+    </div>
+    <div class="idea">
+      <h3><span class="n">02</span>术语是纠偏的把手</h3>
+      <p>能说出「你在打补丁，不是做根因分析」，才知道怎么把跑偏的 AI 拉回来。</p>
+    </div>
+    <div class="idea">
+      <h3><span class="n">03</span>术语是验收的尺子</h3>
+      <p>知道什么叫验收标准、DoD、回归测试，才能判断 AI 交出来的东西到底行不行。</p>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search-row">
+      <div class="search-box">
+        <span class="icon" aria-hidden="true">⌕</span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索中文名、英文名或解释，例如：重构 / refactor / 上下文"
+               aria-label="搜索术语">
+        <span class="kbd">/</span>
+      </div>
+      <button class="btn" id="random-btn" type="button">随机一词</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="按主题筛选"></div>
+  </div>
+</div>
+
+<main id="app">
+  <noscript>
+    <p class="empty">本页的术语列表需要 JavaScript 渲染，请在浏览器中启用 JavaScript 后刷新。</p>
+  </noscript>
+</main>
+
+<section class="sources" id="sources">
+  <h2>来源与参考</h2>
+  <p class="note">术语的选取与「为什么有助于人机协作」的说明，参考了下列公开资料；概念解释为结合通用软件工程知识的归纳整理，英文名以原文为准。检索方式：Google 搜索 + GitHub 仓库检索（gh api search）。</p>
+  <ul class="source-list">
+    <li>
+      <span class="s-title">Martin Fowler · Exploring Generative AI（系列总目录）</span>
+      <span class="s-meta">Thoughtworks 团队关于生成式 AI 与软件开发的系列备忘</span>
+      <a href="https://martinfowler.com/articles/exploring-gen-ai.html" target="_blank" rel="noopener">martinfowler.com/articles/exploring-gen-ai.html</a>
+    </li>
+    <li>
+      <span class="s-title">The role of developer skills in agentic coding</span>
+      <span class="s-meta">Birgitta Böckeler, 2025-03-25 · AI 失误的影响半径、开发者仍需哪些能力</span>
+      <a href="https://martinfowler.com/articles/exploring-gen-ai/13-role-of-developer-skills.html" target="_blank" rel="noopener">martinfowler.com/…/13-role-of-developer-skills.html</a>
+    </li>
+    <li>
+      <span class="s-title">Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl</span>
+      <span class="s-meta">Birgitta Böckeler, 2025-10-15 · spec、memory bank、constitution、SDD 的三个层次</span>
+      <a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html" target="_blank" rel="noopener">martinfowler.com/…/sdd-3-tools.html</a>
+    </li>
+    <li>
+      <span class="s-title">Context Engineering for Coding Agents</span>
+      <span class="s-meta">Birgitta Böckeler, 2026-02-05 · 规则文件、skills、subagents、MCP、hooks 等上下文配置</span>
+      <a href="https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html" target="_blank" rel="noopener">martinfowler.com/…/context-engineering-coding-agents.html</a>
+    </li>
+    <li>
+      <span class="s-title">Best practices for Claude Code</span>
+      <span class="s-meta">Anthropic · 上下文文件、验证循环、计划与检查等实践</span>
+      <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">code.claude.com/docs/en/best-practices</a>
+    </li>
+    <li>
+      <span class="s-title">github/spec-kit</span>
+      <span class="s-meta">GitHub · 规格驱动开发的工具包（specify → plan → tasks）</span>
+      <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">github.com/github/spec-kit</a>
+    </li>
+    <li>
+      <span class="s-title">AGENTS.md</span>
+      <span class="s-meta">开放格式 · 给编码 agent 的统一指引文件</span>
+      <a href="https://agents.md/" target="_blank" rel="noopener">agents.md</a>
+    </li>
+    <li>
+      <span class="s-title">github/awesome-copilot</span>
+      <span class="s-meta">社区维护的 instructions / agents / skills 配置合集</span>
+      <a href="https://github.com/github/awesome-copilot" target="_blank" rel="noopener">github.com/github/awesome-copilot</a>
+    </li>
+    <li>
+      <span class="s-title">humanlayer/12-factor-agents</span>
+      <span class="s-meta">构建 LLM 驱动的软件时值得遵守的若干原则</span>
+      <a href="https://github.com/humanlayer/12-factor-agents" target="_blank" rel="noopener">github.com/humanlayer/12-factor-agents</a>
+    </li>
+    <li>
+      <span class="s-title">Model Context Protocol</span>
+      <span class="s-meta">连接 AI 应用与外部数据源 / 工具的统一协议</span>
+      <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">modelcontextprotocol.io</a>
+    </li>
+    <li>
+      <span class="s-title">Thoughtworks Technology Radar · AI-friendly code design</span>
+      <span class="s-meta">让代码库更适合被 AI 理解和修改的设计思路</span>
+      <a href="https://www.thoughtworks.com/radar/techniques/ai-friendly-code-design" target="_blank" rel="noopener">thoughtworks.com/radar/techniques/ai-friendly-code-design</a>
+    </li>
+    <li>
+      <span class="s-title">Spec-driven development with AI（GitHub Blog）</span>
+      <span class="s-meta">介绍 spec-kit 与「规格即真相源」的工作流</span>
+      <a href="https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/" target="_blank" rel="noopener">github.blog/…/spec-driven-development-with-ai</a>
+    </li>
+    <li>
+      <span class="s-title">Cline Docs · Memory Bank</span>
+      <span class="s-meta">跨会话维护项目上下文的做法</span>
+      <a href="https://docs.cline.bot/prompting/cline-memory-bank" target="_blank" rel="noopener">docs.cline.bot/prompting/cline-memory-bank</a>
+    </li>
+    <li>
+      <span class="s-title">Wikipedia · Vibe coding</span>
+      <span class="s-meta">氛围编程一词的来源与含义</span>
+      <a href="https://en.wikipedia.org/wiki/Vibe_coding" target="_blank" rel="noopener">en.wikipedia.org/wiki/Vibe_coding</a>
+    </li>
+  </ul>
+</section>
+
+<footer>
+  <span>单文件 HTML · 无外部依赖 · 可离线打开 · 支持深色模式 · 支持打印</span>
+  <span>快捷键：<code>/</code> 聚焦搜索，<code>Esc</code> 清空</span>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function () {
+  var DATA = [
+    {
+      id: "workflow", num: "01", name: "开发流程", en: "Development Workflow",
+      intro: "从想法成形到改动合入，每一步都有对应的说法。",
+      terms: [
+        ["规格", "Specification",
+          "用自然语言写下的结构化说明，讲清做什么、为什么做、怎样算做完，面向行为而不是实现细节。",
+          "它是人与 AI 共用的真相源：AI 不必从零猜意图，人也有一份可以逐条核对的依据。"],
+        ["规格驱动开发", "Spec-Driven Development (SDD)",
+          "先写规格、再让 AI 写代码的开发方式。实践中分三层：spec-first、spec-anchored、spec-as-source。",
+          "把人的精力从读代码移到审规格，在更早、更便宜的阶段拦住误解。"],
+        ["用户故事", "User Story",
+          "用「作为……我想……以便……」的句式描述一个需求单元，强调角色、目标与价值。",
+          "固定句式逼着人把用户和目的说清楚，AI 就不容易顺手加出一堆没人要的功能。"],
+        ["验收标准", "Acceptance Criteria",
+          "每条需求「怎样才算完成」的可检验条件，常写成 Given–When–Then。",
+          "让「做对没有」变成可以逐条打勾的标准，AI 能自查，人也能据此验收。"],
+        ["任务拆解", "Task Breakdown",
+          "把一个大需求切成一组能单独完成、单独验证的小任务。",
+          "单次交给 agent 的范围越小越稳，跑偏的代价也越小，还能逐条 review。"],
+        ["垂直切片", "Vertical Slice",
+          "从界面到数据库打通的一条最小完整功能，而不是「先写完所有前端」那种横向切。",
+          "能尽早跑起来验证整条链路，避免 AI 一次堆出大量互不验证的代码。"],
+        ["定义完成", "Definition of Done (DoD)",
+          "团队事先约定的收尾清单，比如测试通过、lint 无错、文档已更新。",
+          "把含糊的「差不多了」换成硬检查项，人和 AI 用同一把尺子收工。"],
+        ["宪法", "Constitution（spec-kit）",
+          "GitHub spec-kit 里的概念：一组适用于整个项目、不可随意更改的高层原则。",
+          "作为常驻约束生效，AI 每开一个新会话都能自动遵守团队底线。"],
+        ["记忆库", "Memory Bank",
+          "关于整个代码库的长期上下文文档，如架构、约定、产品背景，跨会话复用。",
+          "相当于给 AI 一份随时可查的项目入职手册，不必每次重新解释。"],
+        ["上下文文件", "Context File（AGENTS.md / CLAUDE.md）",
+          "放进仓库、agent 每次开工时自动读取的 Markdown 文件。",
+          "把隐性约定写下来，换任何 AI 工具都能直接照做。"],
+        ["计划模式", "Plan Mode",
+          "先让 AI 只出方案不动手，等人确认之后再改代码。",
+          "把错误拦在动手之前，比事后返工便宜得多。"],
+        ["人在回路", "Human-in-the-Loop (HITL)",
+          "在关键节点安排由人确认的环节，而不是全程放权。",
+          "明确哪些事必须人拍板，按风险大小分配监督强度。"],
+        ["监督式代理", "Supervised Agent",
+          "AI 执行任务、人持续监督并随时纠偏的协作方式。",
+          "这是目前最现实的形态：AI 干活，人负责方向、判断和验收。"],
+        ["氛围编程", "Vibe Coding",
+          "主要靠自然语言描述意图、很少逐行审查 AI 代码的编程方式。",
+          "了解它的适用边界很重要：适合原型和一次性脚本，不适合长期维护的系统。"],
+        ["内循环 / 外循环", "Inner Loop / Outer Loop",
+          "内循环是写码、测试、修改的短反馈；外循环是提交、评审、部署的长反馈。",
+          "分清两者才能决定人在哪一层介入：短循环可以交给 AI，长循环留给人把关。"],
+        ["影响半径", "Impact Radius",
+          "一次 AI 失误会波及多大范围：一次提交、一个迭代，还是整个代码库的生命周期。",
+          "帮你决定 review 的力度，影响越长远的改动越值得细看。"],
+        ["交接", "Handoff",
+          "把上下文、进度和待办交给另一个人或另一次会话。",
+          "交接写清楚，新开的 AI 会话才能无缝接上，而不是重新猜一遍背景。"]
+      ]
+    },
+    {
+      id: "quality", num: "02", name: "代码质量", en: "Code Quality",
+      intro: "把「写得怎么样」说出口的那些词。",
+      terms: [
+        ["重构", "Refactoring",
+          "不改变外部行为，只调整代码内部结构，让它更好懂、更好改。",
+          "是让 AI 生成的代码能长期活下去的关键动作，也适合单独作为一步交给 AI。"],
+        ["代码异味", "Code Smell",
+          "表面能跑、却暗示着深层问题的特征：过长函数、重复代码、过深嵌套。",
+          "用术语点出问题比「写得不好」具体得多，AI 才知道往哪个方向改。"],
+        ["技术债", "Technical Debt",
+          "为赶进度做的临时妥协，以后会以更多修改成本的形式收利息。",
+          "让人和 AI 能明确讨论「先欠着还是现在还」，而不是默默累积。"],
+        ["重复代码", "Duplication (DRY)",
+          "同一段逻辑在多处出现。DRY 即「不要重复自己」。",
+          "AI 特别爱复制出新副本，识别重复并提取公共部分是 review 里的高频项。"],
+        ["单一职责", "Single Responsibility",
+          "一个函数或类只该有一个引起它变化的原因。",
+          "职责清晰的代码对 AI 更友好，改一处不会牵连一片。"],
+        ["耦合", "Coupling",
+          "模块之间相互依赖的程度，依赖越紧越难单独修改。",
+          "低耦合能把 AI 的改动限在局部，减少「改 A 坏 B」。"],
+        ["内聚", "Cohesion",
+          "一个模块内部各部分彼此相关的程度，越高说明职责越集中。",
+          "高内聚的模块语义明确，AI 更容易判断该动哪儿。"],
+        ["命名", "Naming",
+          "变量、函数、文件的名字要能说出它是什么、做什么。",
+          "名字是 AI 读懂代码的第一线索，好名字能显著减少误改。"],
+        ["可读性", "Readability",
+          "人与 AI 读代码时理解它的难易程度。",
+          "代码首先是给人读的，难读的代码会让双方都更容易犯错。"],
+        ["圈复杂度", "Cyclomatic Complexity",
+          "衡量函数里分支路径数量的指标，值越高越难测透。",
+          "用数字说明「这个函数太绕」，能把重构目标变得具体。"],
+        ["死代码", "Dead Code",
+          "永远不会被执行、也没人调用的代码。",
+          "清理它能缩小 AI 的搜索范围和上下文占用，减少误导。"],
+        ["静态分析", "Static Analysis",
+          "不运行程序，用工具扫描代码找问题：类型错误、潜在 bug、风格违规。",
+          "给 AI 一个能自动跑的验证反馈，它就能自己发现并修正。"],
+        ["代码审查", "Code Review",
+          "由他人（现在也可以是 AI）检查改动是否正确、清晰、安全。",
+          "AI 写完后 review 是最后一道路障，也可以让另一个 AI 当「第二意见」。"],
+        ["类型注解", "Type Annotation",
+          "在代码里显式标明变量和函数的类型。",
+          "类型是机器能检查的契约，能让 AI 少猜，也让错误更早暴露。"],
+        ["代码规范 / Lint", "Lint / Linter",
+          "自动检查代码风格与常见错误的工具和规则集。",
+          "统一了「好代码长什么样」，AI 生成的代码能直接过检查，不必人工挑格式。"],
+        ["SOLID 原则", "SOLID",
+          "面向对象设计的五条原则：单一职责、开闭、里氏替换、接口隔离、依赖反转。",
+          "说出原则名能让 AI 准确理解你想要的取舍，而不是泛泛地「优化一下」。"],
+        ["关注点分离", "Separation of Concerns",
+          "把不同职责拆进不同的模块或层次。",
+          "让 AI 每次只在一件事的范围内工作，少被无关代码干扰。"],
+        ["可维护性", "Maintainability",
+          "代码未来被修改、扩展的容易程度。",
+          "是衡量 AI 产出长期价值的核心标准，而不是「现在能不能跑」。"],
+        ["提前优化", "Premature Optimization",
+          "在还没证明有性能瓶颈时，就做复杂优化。",
+          "AI 很容易过度设计，知道这个词能直接叫停没必要的复杂度。"],
+        ["AI 友好代码设计", "AI-Friendly Code Design",
+          "让代码库更容易被 AI 读懂和修改的设计倾向：结构清晰、命名规范、文档齐全。",
+          "代码本身就是 AI 最重要的上下文，好结构等于好提示词。"]
+      ]
+    },
+    {
+      id: "architecture", num: "03", name: "架构设计", en: "Architecture",
+      intro: "动手之前决定结构，动手之后守住边界。",
+      terms: [
+        ["架构", "Architecture",
+          "系统的整体结构，以及模块之间如何分工、如何通信。",
+          "把架构说清楚，AI 才不会越界乱改，改动才能放对位置。"],
+        ["模块化", "Modularity",
+          "把系统拆成边界清晰、可独立替换的模块。",
+          "模块是 AI 改写的最小安全单元，改完一个不影响其他。"],
+        ["接口", "Interface",
+          "模块对外暴露的一组方法和约定，不暴露内部实现。",
+          "接口是 AI 能安全调用的契约，可以只改实现而保持调用方不变。"],
+        ["契约", "Contract",
+          "双方事先约定好的输入输出规范，例如 API 的参数、返回值和错误码。",
+          "把契约讲清，两边可以并行开发而不会互相踩。"],
+        ["依赖注入", "Dependency Injection",
+          "把模块依赖的对象从外部传进来，而不是在内部自己创建。",
+          "依赖显式化后，AI 更容易替换实现、写测试和看懂调用关系。"],
+        ["抽象", "Abstraction",
+          "隐藏复杂细节，只保留当前需要的特征。",
+          "合适的抽象让 AI 在正确的层次上思考，不被一屏细节淹没。"],
+        ["设计模式", "Design Pattern",
+          "被反复验证过的通用解法，如工厂、观察者、策略。",
+          "说出模式名等于发了一份压缩过的设计方案，AI 马上知道你要什么。"],
+        ["领域模型", "Domain Model",
+          "用业务概念组织的代码结构：实体、值对象、领域服务。",
+          "让 AI 写的代码贴合业务语言，讨论需求时不用来回翻译。"],
+        ["限界上下文", "Bounded Context (DDD)",
+          "一个术语含义明确、模型自洽的边界范围。",
+          "明确边界能防止 AI 在另一处把同一个词理解成别的意思。"],
+        ["单体", "Monolith",
+          "所有功能打包在一个部署单元里的架构。",
+          "结构简单，AI 看得全；但要提前约定模块边界，否则容易越写越乱。"],
+        ["微服务", "Microservices",
+          "按业务边界拆成多个可独立部署的小服务。",
+          "服务边界让 AI 每次只面对一小块代码，但跨服务协调更需要人说清。"],
+        ["事件驱动", "Event-Driven",
+          "组件通过发布和订阅消息来通信，而不是直接调用。",
+          "讲清事件流，AI 才能正确接线，不至于把同步调用写歪。"],
+        ["缓存", "Caching",
+          "把计算结果或数据暂存起来，下次直接取。",
+          "牵涉一致性问题，必须明确告诉 AI 过期策略和失效条件。"],
+        ["架构决策记录", "Architecture Decision Record (ADR)",
+          "记录「为什么选了这种方案」的短文档，含背景、决策和后果。",
+          "让 AI 一眼看到已有取舍，避免它再提被否决过的方案。"],
+        ["权衡", "Trade-off",
+          "任何设计选择都要付出代价，没有免费的午餐。",
+          "让 AI 列出选项和代价，而不是直接抛给你一个「最佳方案」。"],
+        ["脚手架", "Scaffolding",
+          "项目初始时自动生成目录、配置和样板代码的工具。",
+          "给 AI 一个规范起点，减少它自由发挥目录结构带来的混乱。"],
+        ["单一真相源", "Single Source of Truth (SSOT)",
+          "同一份数据或定义只保存一处，其他地方都引用它。",
+          "防止 AI 在多个副本上各改各的，产生矛盾。"],
+        ["分层架构", "Layered Architecture",
+          "把系统按职责分成表现层、业务层、数据层等。",
+          "层与层的规则明确，AI 就不会把数据库代码写进界面层。"],
+        ["依赖图", "Dependency Graph",
+          "描述模块之间谁依赖谁的图。",
+          "能直观看出改动会波及谁，是评审 AI 改动时的有用工具。"],
+        ["扩展点", "Extension Point",
+          "预留出来、允许插件或新实现接入的位置。",
+          "说清扩展点，AI 新增功能时会走正规入口而不是到处打补丁。"]
+      ]
+    },
+    {
+      id: "testing", num: "04", name: "测试与调试", en: "Testing & Debugging",
+      intro: "给 AI 一个能自己跑的检查，比反复描述要求管用。",
+      terms: [
+        ["单元测试", "Unit Test",
+          "只测一个函数或类的最小范围测试。",
+          "跑得快、定位准，是给 AI 的最顺手的自动检查。"],
+        ["集成测试", "Integration Test",
+          "检查多个模块组合起来是否正常。",
+          "能抓到「各自实现都对、拼起来不对」的问题。"],
+        ["端到端测试", "End-to-End Test (E2E)",
+          "从用户入口走完整个流程的测试。",
+          "验证整体行为是否成立，但慢，通常放在验证循环的外圈。"],
+        ["回归测试", "Regression Test",
+          "确认旧功能没被新改动破坏的测试。",
+          "AI 改动频繁，回归测试是防止「修一个坏三个」的安全网。"],
+        ["测试驱动开发", "Test-Driven Development (TDD)",
+          "先写测试再写实现的开发方式。",
+          "测试先写，等于先给 AI 一份可以对照的实现目标。"],
+        ["红-绿-重构", "Red-Green-Refactor",
+          "测试先失败（红）、实现变通过（绿）、再清理代码（重构）的三步循环。",
+          "每一步都有明确信号，天然适合 agent 循环。"],
+        ["测试覆盖率", "Test Coverage",
+          "测试执行到的代码比例。",
+          "量化「哪里还没被测」，提醒 AI 往哪里补。"],
+        ["测试金字塔", "Test Pyramid",
+          "单元测试多、集成测试居中、端到端测试少的比例原则。",
+          "避免 AI 一口气生成一堆又慢又脆的端到端测试。"],
+        ["Mock", "Mock Object",
+          "用假对象替代真实依赖，并记录调用情况。",
+          "让测试脱离外部服务，AI 可以稳定、快速地反复跑。"],
+        ["桩", "Stub",
+          "只返回预设值的简化假实现。",
+          "比 Mock 更轻，常用于隔离单个外部依赖。"],
+        ["夹具", "Fixture",
+          "测试开始前准备好的数据或环境。",
+          "让 AI 写的测试有确定的输入，结果可复现。"],
+        ["断言", "Assertion",
+          "在测试里声明「结果应该是这样」。",
+          "断言写清楚，AI 才知道什么叫做对了。"],
+        ["边界条件", "Edge Case",
+          "极端或特殊的输入，如空值、零、最大长度。",
+          "提示 AI 专门考虑这些情况，是抓 bug 的高产区。"],
+        ["最小可复现示例", "Minimal Reproducible Example (MRE)",
+          "用最少的代码复现问题。",
+          "给 AI 一个 MRE，比给一大段文字描述有效得多。"],
+        ["复现步骤", "Steps to Reproduce",
+          "按顺序列出触发问题的操作。",
+          "没有步骤，AI 只能猜问题在哪。"],
+        ["堆栈跟踪", "Stack Trace",
+          "出错时打印出来的函数调用链。",
+          "直接丢给 AI，是最省事的问题定位起点。"],
+        ["断点", "Breakpoint",
+          "调试时让程序暂停的位置。",
+          "说清「停在哪里、看到了什么」，你和 AI 才看到同一个现场。"],
+        ["日志", "Logging",
+          "程序运行时输出的记录。",
+          "贴上日志片段，远比让 AI 凭空推测可靠。"],
+        ["根因分析", "Root Cause Analysis (RCA)",
+          "追问问题真正的原因，而不是只看表面症状。",
+          "AI 爱在下游打补丁，用这个词要求它找到源头。"],
+        ["二分定位", "Bisect（git bisect）",
+          "用二分法找出引入问题的那个提交。",
+          "把范围缩到一次提交，AI 修复的准确率更高。"],
+        ["冒烟测试", "Smoke Test",
+          "最基本、跑得最快的那组检查。",
+          "改完先跑冒烟，几秒内知道有没有大问题。"],
+        ["反馈循环", "Feedback Loop",
+          "做、观察结果、调整的循环。",
+          "循环越短，AI 越能自己纠错。"],
+        ["验证循环", "Verification Loop",
+          "让 agent 自己验证产出是否达标的一圈流程。",
+          "会自己跑测试的 agent，比只会写代码的可靠得多。"],
+        ["测试替身", "Test Double",
+          "Mock、Stub、Fake 等假对象的统称。",
+          "说清要哪种替身，AI 就不会用错方式隔离依赖。"]
+      ]
+    },
+    {
+      id: "vcs", num: "05", name: "版本控制", en: "Version Control",
+      intro: "历史也是上下文。改动越清晰，AI 越读得懂。",
+      terms: [
+        ["仓库", "Repository",
+          "存放项目全部代码和历史记录的地方。",
+          "明确上下文边界：读哪个仓库、提交到哪儿。"],
+        ["提交", "Commit",
+          "一次带说明的代码快照。",
+          "把 AI 的改动拆成小而清楚的提交，出问题好回退。"],
+        ["提交信息", "Commit Message",
+          "描述这次提交改了什么、为什么。",
+          "写清动机后，AI 读 git log 就能理解历史决策。"],
+        ["分支", "Branch",
+          "从主线分出来、互不干扰的开发线。",
+          "让 AI 在独立分支上干活，主分支始终保持可用。"],
+        ["合并", "Merge",
+          "把一条分支的改动并入另一条。",
+          "说明合并方式（merge 还是 squash），AI 不会弄乱历史。"],
+        ["变基", "Rebase",
+          "把一串提交搬到新的基底上，保持线性历史。",
+          "历史整洁，AI 读 log 时不容易被交叉合并搞晕。"],
+        ["合并冲突", "Merge Conflict",
+          "两条分支改了同一处，需要手工取舍。",
+          "把冲突标记交给 AI 前，先说清想保留哪一边。"],
+        ["拉取请求", "Pull Request (PR)",
+          "请求把分支合并进主线的评审入口。",
+          "人工 review 和 AI 评审共同发生的场所。"],
+        ["代码差异", "Diff",
+          "两版代码之间的增删对比。",
+          "用 diff 说话，比口头描述「改了哪里」精确得多。"],
+        ["暂存区", "Staging Area",
+          "提交前挑选要纳入本次改动的区域。",
+          "让 AI 只提交相关文件，避免把无关修改混进提交。"],
+        ["拣选", "Cherry-pick",
+          "只挑某一个提交应用到当前分支。",
+          "精准搬运某个修复，不必带上整条分支。"],
+        ["标签", "Tag",
+          "给某个提交起的名字，通常用于版本发布。",
+          "说「回到 v1.2.0」时，AI 能准确找到那个点。"],
+        ["远程仓库", "Remote",
+          "托管在服务器上的仓库副本。",
+          "明确 push 目标，避免 AI 把改动推到错误的远端。"],
+        ["忽略文件", ".gitignore",
+          "列出不该被版本控制的文件或目录。",
+          "防止 AI 把构建产物、密钥、缓存提交进去。"],
+        ["Git 钩子", "Git Hook",
+          "在特定 git 事件上自动执行的脚本。",
+          "让检查每次都发生，是确定性的手段，不靠 AI 自觉。"],
+        ["预提交钩子", "Pre-commit Hook",
+          "提交前自动执行的检查脚本。",
+          "让 lint 和测试在提交前拦住问题，改不好就过不去。"],
+        ["回退", "Revert",
+          "生成一个新提交来撤销之前的改动。",
+          "安全的撤销方式，比 reset 更适合共享分支。"],
+        ["暂存", "Stash",
+          "临时保存还没提交的改动。",
+          "切换上下文之前把工作存起来，AI 会话不会被打乱。"],
+        ["持续集成", "Continuous Integration (CI)",
+          "每次提交后自动构建并跑测试。",
+          "给 AI 的改动配一个自动化的裁判。"],
+        ["持续交付", "Continuous Delivery (CD)",
+          "让代码随时处于可发布的状态。",
+          "小步快跑的节奏，正适合 AI 频繁的小改动。"],
+        ["语义化版本", "Semantic Versioning (SemVer)",
+          "用「主版本.次版本.修订号」表达兼容性变化。",
+          "说清是否破坏兼容，AI 才知道要不要升版本号。"],
+        ["变更日志", "Changelog",
+          "按版本记录新增、修复和破坏性变更。",
+          "给人和 AI 一份「改了什么」的索引。"],
+        ["分支策略", "Branching Strategy",
+          "团队约定如何使用分支，如 trunk-based、Git Flow。",
+          "规则明确后，AI 不会按错的方式建分支。"],
+        ["代码归属", "Blame（git blame）",
+          "逐行查看最后是谁改了这行。",
+          "追查某行来历和动机的入口，别只拿来甩锅。"]
+      ]
+    },
+    {
+      id: "collab", num: "06", name: "需求与协作", en: "Requirements & Collaboration",
+      intro: "人和人怎么合作，人和 AI 就该怎么合作。",
+      terms: [
+        ["产品需求文档", "Product Requirements Document (PRD)",
+          "描述产品要做什么、给谁用、解决什么问题的文档。",
+          "需求层最大的上下文包，AI 写代码前读它，方向不容易偏。"],
+        ["用例", "Use Case",
+          "描述用户与系统交互的具体场景和步骤。",
+          "用场景说话，AI 更容易补全边界情况和异常分支。"],
+        ["原型", "Prototype",
+          "先用最简方式做出可看可点的版本。",
+          "原型用来验证想法，AI 做原型又快又便宜。"],
+        ["线框图", "Wireframe",
+          "只画结构、不画细节的界面草图。",
+          "没有视觉细节时，让 AI 先聚焦信息布局。"],
+        ["范围", "Scope",
+          "这次要做、以及明确不做的内容边界。",
+          "写清「不做什么」，能挡住 AI 自作主张的扩展。"],
+        ["约束", "Constraint",
+          "必须遵守的限制，如技术栈、性能、预算、时间。",
+          "提前说明约束，AI 的方案才不会天马行空。"],
+        ["假设", "Assumption",
+          "当前认为成立、但还没验证的前提。",
+          "把假设摆出来，AI 才能在你猜错时及早提醒。"],
+        ["里程碑", "Milestone",
+          "项目中的关键节点和目标。",
+          "帮 AI 理解任务的优先级和时间顺序。"],
+        ["工单", "Issue / Ticket",
+          "记录一个 bug、需求或任务的最小单元。",
+          "一个工单对应一次明确的改动，方便 AI 按单处理。"],
+        ["看板", "Kanban",
+          "用列来可视化任务状态的看板。",
+          "状态一目了然，人和 agent 都知道现在在做哪一项。"],
+        ["回顾", "Retrospective",
+          "阶段性复盘哪些做得好、哪些要改。",
+          "把「AI 在哪里出错」记下来，就是下次规则文件的素材。"],
+        ["干系人", "Stakeholder",
+          "与项目有利益或决策关系的各方。",
+          "知道谁的意见重要，AI 写的方案和文案才照顾得到。"],
+        ["配对编程", "Pair Programming",
+          "两人共用一台机器，一人写、一人看。",
+          "和 AI 结对也是这个模式：一个生成，一个审查，两边都别闲着。"],
+        ["橡皮鸭调试", "Rubber Duck Debugging",
+          "把问题讲给一只橡皮鸭听，讲着讲着自己就想通了。",
+          "向 AI 复述问题的过程本身就是排查，AI 还能补问一句。"],
+        ["知识共享", "Knowledge Sharing",
+          "把个人经验写成团队能用的资料。",
+          "文档越充分，AI 能拿到的上下文就越好。"],
+        ["术语表", "Glossary",
+          "团队对关键名词的统一解释。",
+          "统一术语能减少人和 AI 之间的歧义，尤其是领域词。"],
+        ["提示词模板", "Prompt Template",
+          "把常用的请求结构固化下来复用。",
+          "把「怎么问」标准化，得到的结果也更稳定。"],
+        ["异步沟通", "Asynchronous Communication",
+          "不需要实时在线的协作方式。",
+          "写清楚的异步信息，天然就是 AI 可读的上下文。"],
+        ["决策记录", "Decision Record",
+          "记下某次重要决定的背景、选项和理由。",
+          "避免 AI 以后反复重提已经被否决的方案。"],
+        ["对齐", "Alignment",
+          "各方对目标、范围和标准达成一致。",
+          "动手前先对齐，是减少返工最便宜的一步。"]
+      ]
+    },
+    {
+      id: "ai", num: "07", name: "AI / LLM 相关概念", en: "AI & LLM Concepts",
+      intro: "理解你正在指挥的那个东西。",
+      terms: [
+        ["大语言模型", "Large Language Model (LLM)",
+          "通过海量文本训练、能理解和生成自然语言的模型。",
+          "认识它的能力与边界，才知道哪些活能交给它、哪些要自己把关。"],
+        ["令牌", "Token",
+          "模型处理文本的最小单位，一个 token 大约对应几个字符或一个词。",
+          "计费和长度限制都按 token 算；知道它才能估算成本与上下文容量。"],
+        ["上下文窗口", "Context Window",
+          "模型一次能读进去的 token 总量。",
+          "决定 AI 一次能看到多少代码和文档，超出就要取舍或压缩。"],
+        ["上下文工程", "Context Engineering",
+          "有意识地挑选和整理模型能看到的信息，让它给出更好的结果。",
+          "比「把提示词写长」更进一步，是让 agent 靠谱的核心工作。"],
+        ["系统提示", "System Prompt",
+          "在对话开始前就设定好模型角色与规则的高层指令。",
+          "管住 AI 行为的底层设定，写清边界比事后纠正有效。"],
+        ["提示词", "Prompt",
+          "发给模型的文字指令或问题。",
+          "措辞、结构、示例都会影响输出，是和人机协作最直接相关的技能。"],
+        ["提示工程", "Prompt Engineering",
+          "通过设计提示词来获得更稳定、更准确输出的方法。",
+          "会提问的人，拿到的结果质量天差地别。"],
+        ["少样本提示", "Few-Shot Prompting",
+          "在提示里给几个输入输出示例，让模型照着学。",
+          "给几个例子，往往比写一大段说明更管用。"],
+        ["思维链", "Chain-of-Thought (CoT)",
+          "让模型把推理过程一步步写出来，再给结论。",
+          "推理过程写出来，你才更容易发现它哪一步想错了。"],
+        ["温度", "Temperature",
+          "控制输出随机性的参数，越低越稳定，越高越发散。",
+          "写代码要稳就调低，做头脑风暴时可以调高。"],
+        ["幻觉", "Hallucination",
+          "模型自信地给出错误或根本不存在的信息。",
+          "知道这个词，才会习惯性地去验证，而不是照单全收。"],
+        ["检索增强生成", "Retrieval-Augmented Generation (RAG)",
+          "先从外部资料中检索相关内容，再交给模型生成回答。",
+          "让 AI 基于真实文档回答，而不是凭记忆编。"],
+        ["嵌入", "Embedding",
+          "把文本转成一串数字向量，用来衡量语义相似度。",
+          "语义搜索和「找出相关文件」的基础，也是给 AI 找上下文的常用手段。"],
+        ["向量数据库", "Vector Database",
+          "专门存储和检索向量的数据库。",
+          "让「按意思找」成为可能，而不是只能按关键词匹配。"],
+        ["工具调用", "Tool Calling / Function Calling",
+          "模型返回一个结构化请求，让外部程序代为执行某个动作。",
+          "这是 AI 能读写文件、跑命令、查网页的基础机制。"],
+        ["智能体", "Agent",
+          "能自己规划步骤、调用工具、根据结果调整的 AI 程序。",
+          "知道 agent 和聊天机器人的差别，才能正确给它任务和权限。"],
+        ["代理式编程", "Agentic Coding",
+          "让 AI 在循环中自己读代码、改代码、跑测试、修错误。",
+          "你从「写代码的人」变成「定目标、设边界、做验收的人」。"],
+        ["子代理", "Subagent",
+          "拥有独立上下文窗口和工具集的 AI 分身，可以并行干活。",
+          "适合拆出独立任务，既不污染主会话，也能同时推进。"],
+        ["规则文件", "Rules File",
+          "告诉 AI 必须遵守哪些约定的配置文件，如 AGENTS.md。",
+          "把团队约定变成自动生效的规则，减少重复提醒。"],
+        ["技能", "Skill",
+          "按需加载的一段说明、脚本或工作流。",
+          "让 agent 在需要时才去读，不必塞满上下文窗口。"],
+        ["斜杠命令", "Slash Command",
+          "在输入框里敲 / 开头的指令，触发预设流程。",
+          "把常做的动作标准化，一条命令就能让 AI 进入固定流程。"],
+        ["钩子", "Hook",
+          "在特定事件上自动触发的脚本。",
+          "把「必须每次都做」的检查交给系统，而不是指望 AI 记得。"],
+        ["模型上下文协议", "Model Context Protocol (MCP)",
+          "让 AI 应用以统一方式连接外部工具和数据源的开放协议。",
+          "配置一次，多个工具都能用，不必为每个数据源单独写接口。"],
+        ["提示注入", "Prompt Injection",
+          "在网页、文档等外部内容里藏指令，诱导 AI 执行恶意操作。",
+          "让 agent 读外部内容时，必须知道这个风险并限制它的权限。"],
+        ["护栏", "Guardrails",
+          "预先设定的限制，防止 AI 输出或做出危险操作。",
+          "用规则兜底，尽量不让 AI 的错误直接造成损失。"],
+        ["微调", "Fine-Tuning",
+          "在已有模型基础上，用专门的数据继续训练。",
+          "当提示词和上下文都不够用时，才需要考虑的手段。"],
+        ["评估", "Evaluation (Eval)",
+          "用一组固定的样例衡量模型或提示词表现的方法。",
+          "改完提示词需要有数据说明它到底变好了还是变差了。"],
+        ["模型路由", "Model Routing",
+          "按任务难度把请求分派给不同的模型。",
+          "简单的活交给便宜的小模型，难的活再交给大模型，省钱又高效。"],
+        ["上下文压缩", "Compaction",
+          "上下文快满时，把历史对话总结压缩后再继续。",
+          "长会话的记忆管理方式，让你知道 AI 到底「忘了什么」。"],
+        ["人机协同", "Human-AI Collaboration",
+          "人与 AI 各展所长、共同完成任务的方式。",
+          "本页的出发点：知道得越多，越能站在指挥席上，而不是被工具牵着走。"]
+      ]
+    }
+  ];
+
+  var ALL = [];
+  var CATS = [];
+  DATA.forEach(function (cat, ci) {
+    cat.terms.forEach(function (t, ti) {
+      var item = {
+        cn: t[0], en: t[1], desc: t[2], why: t[3],
+        catId: cat.id, catName: cat.name,
+        id: "t-" + cat.id + "-" + (ti + 1),
+        hay: (t[0] + " " + t[1] + " " + t[2] + " " + t[3] + " " + cat.name).toLowerCase()
+      };
+      cat.list = cat.list || [];
+      cat.list.push(item);
+      ALL.push(item);
+    });
+    cat.total = cat.terms.length;
+    CATS.push(cat);
+  });
+
+  var app = document.getElementById("app");
+  var chipsEl = document.getElementById("chips");
+  var qEl = document.getElementById("q");
+  var statEl = document.getElementById("stat-terms");
+  statEl.textContent = ALL.length;
+
+  var state = { cat: "all", q: "" };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+
+  function hl(text, q) {
+    var safe = esc(text);
+    if (!q) return safe;
+    if (/[&<>"]/.test(q)) return safe;
+    var re;
+    try {
+      re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    } catch (e) { return safe; }
+    return safe.replace(re, function (m) { return "<mark>" + m + "</mark>"; });
+  }
+
+  // chips
+  function buildChips() {
+    var html = '<button class="chip" type="button" data-cat="all" aria-pressed="true">全部<span class="c">' + ALL.length + "</span></button>";
+    CATS.forEach(function (c) {
+      html += '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="false">'
+        + esc(c.name) + '<span class="c">' + c.total + "</span></button>";
+    });
+    chipsEl.innerHTML = html;
+  }
+
+  function cardHTML(t, q) {
+    return '<article class="card" id="' + t.id + '" data-cat="' + t.catId + '">'
+      + "<h4>" + hl(t.cn, q) + "</h4>"
+      + '<span class="term-en">' + hl(t.en, q) + "</span>"
+      + '<p class="desc">' + hl(t.desc, q) + "</p>"
+      + '<p class="why"><b>人机协作价值</b>' + hl(t.why, q) + "</p>"
+      + "</article>";
+  }
+
+  function render() {
+    var q = state.q.trim().toLowerCase();
+    var parts = [];
+    var shown = 0;
+
+    CATS.forEach(function (cat) {
+      if (state.cat !== "all" && state.cat !== cat.id) return;
+      var list = cat.list.filter(function (t) { return !q || t.hay.indexOf(q) !== -1; });
+      if (!list.length) return;
+      shown += list.length;
+      parts.push(
+        '<section class="cat" id="cat-' + cat.id + '">'
+        + '<div class="cat-head">'
+        + '<span class="num">' + cat.num + "</span>"
+        + "<h2>" + esc(cat.name) + "</h2>"
+        + '<span class="en">' + esc(cat.en) + "</span>"
+        + '<span class="count">' + list.length + " / " + cat.total + " 个术语</span>"
+        + "</div>"
+        + '<p class="cat-intro">' + esc(cat.intro) + "</p>"
+        + '<div class="grid">' + list.map(function (t) { return cardHTML(t, q); }).join("") + "</div>"
+        + "</section>"
+      );
+    });
+
+    if (!parts.length) {
+      parts.push('<p class="empty">没有找到包含 <strong>「' + esc(state.q.trim()) + '」</strong> 的术语。<br>换个关键词试试，或者 <button class="btn" type="button" id="reset-btn" style="margin-top:10px">清空搜索</button></p>');
+    }
+
+    var summary = '<p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">'
+      + (q || state.cat !== "all" ? "当前显示 <b>" + shown + "</b> / " + ALL.length + " 个术语" : "")
+      + "</p>";
+
+    app.innerHTML = (q || state.cat !== "all" ? summary : "") + parts.join("");
+
+    var rb = document.getElementById("reset-btn");
+    if (rb) rb.addEventListener("click", function () {
+      qEl.value = ""; state.q = ""; render(); qEl.focus();
+    });
+  }
+
+  // events
+  chipsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.cat = b.getAttribute("data-cat");
+    Array.prototype.forEach.call(chipsEl.children, function (c) {
+      c.setAttribute("aria-pressed", c === b ? "true" : "false");
+    });
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  var timer = null;
+  qEl.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      state.q = qEl.value;
+      render();
+    }, 90);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+      e.preventDefault();
+      qEl.focus();
+      qEl.select();
+    }
+    if (e.key === "Escape" && document.activeElement === qEl) {
+      qEl.value = ""; state.q = ""; render();
+    }
+  });
+
+  document.getElementById("random-btn").addEventListener("click", function () {
+    if (state.q || state.cat !== "all") {
+      qEl.value = ""; state.q = ""; state.cat = "all";
+      Array.prototype.forEach.call(chipsEl.children, function (c) {
+        c.setAttribute("aria-pressed", c.getAttribute("data-cat") === "all" ? "true" : "false");
+      });
+      render();
+    }
+    var pick = ALL[Math.floor(Math.random() * ALL.length)];
+    var el = document.getElementById(pick.id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+  });
+
+  var toTop = document.getElementById("to-top");
+  window.addEventListener("scroll", function () {
+    toTop.classList.toggle("show", window.scrollY > 600);
+  }, { passive: true });
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  buildChips();
+  render();
+})();
+</script>
+</body>
+</html>
