@@ -3,6 +3,7 @@
 一份单文件、可离线打开的中文术语速查手册：收录 **307 个**与软件开发、AI 辅助编程和人机协作相关的常见名词，分 **14 个主题**，每个术语包含中文名、英文名、简明解释，以及它为什么有助于 AI 人机协作；扩展领域的术语还附有典型使用场景。
 
 在线访问：https://gasdyueer.github.io/ai-dev-glossary/
+源码仓库：https://github.com/gasdyueer/ai-dev-glossary
 
 ## 内容结构
 
