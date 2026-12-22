@@ -196,13 +196,10 @@
 
   .chips {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px;
+    max-width: 100%;
   }
-  .chips::-webkit-scrollbar { display: none; }
   .chip {
     flex: 0 0 auto;
     font: inherit;
@@ -532,6 +529,13 @@
     .toolbar-inner, main, .sources, footer, .index { padding-left: 16px; padding-right: 16px; }
     .search-box .kbd { display: none; }
     .grid { grid-template-columns: 1fr; }
+    .chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
   }
   @media print {
     .toolbar, .to-top { display: none !important; }
