@@ -196,10 +196,15 @@
 
   .chips {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
   }
+  .chips::-webkit-scrollbar { display: none; }
   .chip {
+    flex: 0 0 auto;
     font: inherit;
     font-size: 13px;
     color: var(--muted);
@@ -327,6 +332,117 @@
     color: var(--accent);
     margin-bottom: 1px;
   }
+  .card .scene {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    line-height: 1.66;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+  .card .scene b {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+
+  /* ---------- toc ---------- */
+  .toc { margin-top: 26px; }
+  .toc-title {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    letter-spacing: .08em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 8px;
+  }
+  .toc-grid a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13.5px;
+    transition: border-color .15s, transform .15s;
+  }
+  .toc-grid a:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .toc-grid a .n {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .toc-grid a .c {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- index ---------- */
+  .index {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px 10px;
+    scroll-margin-top: 130px;
+  }
+  .index details {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .index summary {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    list-style: none;
+  }
+  .index summary::-webkit-details-marker { display: none; }
+  .index summary::before { content: "▸ "; color: var(--accent); }
+  .index details[open] summary::before { content: "▾ "; }
+  .index summary .hint {
+    font-weight: 400;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+  .idx-group { margin-top: 14px; }
+  .idx-letter {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .idx-items { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .idx-items a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12.5px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 2px 8px;
+  }
+  .idx-items a:hover { border-color: var(--accent); }
+  .idx-items a .cn { color: var(--muted); font-size: 12px; }
+
   mark {
     background: var(--mark);
     color: inherit;
@@ -413,7 +529,7 @@
 
   @media (max-width: 600px) {
     .hero { padding: 36px 16px 20px; }
-    .toolbar-inner, main, .sources, footer { padding-left: 16px; padding-right: 16px; }
+    .toolbar-inner, main, .sources, footer, .index { padding-left: 16px; padding-right: 16px; }
     .search-box .kbd { display: none; }
     .grid { grid-template-columns: 1fr; }
   }
@@ -430,11 +546,11 @@
 <header class="hero">
   <p class="kicker">AI × SOFTWARE ENGINEERING · 术语速查</p>
   <h1>AI 人机协作<br>软件开发术语手册</h1>
-  <p class="lead">你越懂这些词，就越能用更少的话把 AI 拉到同一个频道上：说得出目标，点得中问题，验得了结果。</p>
+  <p class="lead">你越懂这些词，就越能用更少的话把 AI 拉到同一个频道上：说得出目标，点得中问题，验得了结果。现已从通用工程术语扩展到前端、游戏、移动端、后端数据库、DevOps、嵌入式、数据与机器学习工程。</p>
   <div class="stats">
     <span>收录 <b id="stat-terms">—</b> 个术语</span>
-    <span><b>7</b> 个主题</span>
-    <span>含中英文对照 · 简明解释 · 人机协作价值</span>
+    <span><b id="stat-cats">—</b> 个主题</span>
+    <span>含中英文对照 · 简明解释 · 典型场景 · 人机协作价值</span>
     <span>整理日期 2026-12-22</span>
   </div>
   <div class="ideas">
@@ -459,7 +575,7 @@
       <div class="search-box">
         <span class="icon" aria-hidden="true">⌕</span>
         <input id="q" type="search" autocomplete="off" spellcheck="false"
-               placeholder="搜索中文名、英文名或解释，例如：重构 / refactor / 上下文"
+               placeholder="搜索中文名、英文名、解释或场景，例如：水合 / ECS / 着色器 / 重构"
                aria-label="搜索术语">
         <span class="kbd">/</span>
       </div>
@@ -469,11 +585,16 @@
   </div>
 </div>
 
-<main id="app">
-  <noscript>
-    <p class="empty">本页的术语列表需要 JavaScript 渲染，请在浏览器中启用 JavaScript 后刷新。</p>
-  </noscript>
+<main>
+  <nav class="toc" id="toc" aria-label="目录"></nav>
+  <div id="app">
+    <noscript>
+      <p class="empty">本页的术语列表需要 JavaScript 渲染，请在浏览器中启用 JavaScript 后刷新。</p>
+    </noscript>
+  </div>
 </main>
+
+<section class="index" id="index" aria-label="英文索引"></section>
 
 <section class="sources" id="sources">
   <h2>来源与参考</h2>
@@ -549,11 +670,61 @@
       <span class="s-meta">氛围编程一词的来源与含义</span>
       <a href="https://en.wikipedia.org/wiki/Vibe_coding" target="_blank" rel="noopener">en.wikipedia.org/wiki/Vibe_coding</a>
     </li>
+    <li>
+      <span class="s-title">MDN Web Docs · Glossary of web terms</span>
+      <span class="s-meta">Mozilla · 前端 / Web 平台术语表（DOM、CORS、Hydration、a11y 等）</span>
+      <a href="https://developer.mozilla.org/en-US/docs/Glossary" target="_blank" rel="noopener">developer.mozilla.org/en-US/docs/Glossary</a>
+    </li>
+    <li>
+      <span class="s-title">web.dev · Core Web Vitals</span>
+      <span class="s-meta">Chrome 团队 · LCP、INP、CLS 等网页性能指标</span>
+      <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev/articles/vitals</a>
+    </li>
+    <li>
+      <span class="s-title">Game Programming Patterns</span>
+      <span class="s-meta">Robert Nystrom · 游戏循环、组件、对象池、空间划分等游戏编程模式</span>
+      <a href="https://gameprogrammingpatterns.com/" target="_blank" rel="noopener">gameprogrammingpatterns.com</a>
+    </li>
+    <li>
+      <span class="s-title">Unity Manual · Glossary</span>
+      <span class="s-meta">Unity · 游戏对象、预制体、碰撞体、LOD、着色器等引擎术语</span>
+      <a href="https://docs.unity3d.com/Manual/Glossary.html" target="_blank" rel="noopener">docs.unity3d.com/Manual/Glossary.html</a>
+    </li>
+    <li>
+      <span class="s-title">ellisonleao/magictools</span>
+      <span class="s-meta">社区维护的游戏开发资源合集</span>
+      <a href="https://github.com/ellisonleao/magictools" target="_blank" rel="noopener">github.com/ellisonleao/magictools</a>
+    </li>
+    <li>
+      <span class="s-title">Kubernetes Documentation · Glossary</span>
+      <span class="s-meta">容器编排相关术语（Pod、Service、Deployment 等）</span>
+      <a href="https://kubernetes.io/docs/reference/glossary/" target="_blank" rel="noopener">kubernetes.io/docs/reference/glossary/</a>
+    </li>
+    <li>
+      <span class="s-title">Google SRE Book · Glossary</span>
+      <span class="s-meta">SRE / DevOps 术语：SLI、SLO、错误预算、可观测性等</span>
+      <a href="https://sre.google/sre-book/glossary/" target="_blank" rel="noopener">sre.google/sre-book/glossary/</a>
+    </li>
+    <li>
+      <span class="s-title">Google Machine Learning Glossary</span>
+      <span class="s-meta">机器学习工程术语：特征、过拟合、超参数、数据泄漏等</span>
+      <a href="https://developers.google.com/machine-learning/glossary" target="_blank" rel="noopener">developers.google.com/machine-learning/glossary</a>
+    </li>
+    <li>
+      <span class="s-title">cppreference · Undefined behavior</span>
+      <span class="s-meta">C/C++ 未定义行为、内存对齐等底层概念</span>
+      <a href="https://en.cppreference.com/w/cpp/language/ub" target="_blank" rel="noopener">en.cppreference.com/w/cpp/language/ub</a>
+    </li>
+    <li>
+      <span class="s-title">Android Developers · Documentation</span>
+      <span class="s-meta">Android 生命周期、权限、签名等移动端概念</span>
+      <a href="https://developer.android.com/docs" target="_blank" rel="noopener">developer.android.com/docs</a>
+    </li>
   </ul>
 </section>
 
 <footer>
-  <span>单文件 HTML · 无外部依赖 · 可离线打开 · 支持深色模式 · 支持打印</span>
+  <span>单文件 HTML · 无外部依赖 · 可离线打开 · 14 个主题 · 支持深色模式与打印</span>
   <span>快捷键：<code>/</code> 聚焦搜索，<code>Esc</code> 清空</span>
 </footer>
 
@@ -1068,6 +1239,656 @@
           "人与 AI 各展所长、共同完成任务的方式。",
           "本页的出发点：知道得越多，越能站在指挥席上，而不是被工具牵着走。"]
       ]
+    },
+    {
+      id: "frontend", num: "08", name: "前端开发", en: "Frontend Development",
+      intro: "浏览器这一侧的语言：从 DOM 到首屏指标。",
+      terms: [
+        ["DOM", "Document Object Model",
+          "浏览器把 HTML 解析成的一棵对象树，JavaScript 通过它读写页面内容与结构。",
+          "说清是「改 DOM」还是「改数据」，AI 才知道该动渲染层还是状态层。",
+          "要改某个元素、绑事件之前，先确认操作的是哪个节点。"],
+        ["虚拟 DOM", "Virtual DOM",
+          "用 JavaScript 对象描述界面结构，比较新旧差异后只把变化同步到真实 DOM。",
+          "理解它才不会被「虚拟 DOM 一定更快」这类笼统说法带偏，能向 AI 提对问题。",
+          "讨论 React、Vue 的渲染开销与 diff 行为时。"],
+        ["组件", "Component",
+          "可复用的界面单元，把结构、样式与行为封装在一起。",
+          "组件边界说清楚，AI 的改动就会收敛在单个组件内，不会牵连整页。",
+          "拆分页面、设计组件 props 与插槽时。"],
+        ["属性", "Props",
+          "父组件传给子组件的数据与回调，由子组件只读使用。",
+          "把 props 当作契约写明白，AI 生成的组件接口才稳定、可复用。",
+          "设计组件接口、评审子组件改动时。"],
+        ["状态", "State",
+          "驱动界面变化、会在运行过程中改变的数据。",
+          "讲清「哪些是状态、哪些是派生值」，能少掉一大半数据不同步的 bug。",
+          "表单输入、开关、列表选中项。"],
+        ["生命周期", "Lifecycle",
+          "组件从创建、挂载、更新到销毁的各个阶段及其钩子。",
+          "说得出生命周期，AI 才知道副作用该放哪一步，不会写错执行时机。",
+          "挂载后发请求、卸载时清定时器或取消订阅。"],
+        ["副作用", "Side Effect",
+          "渲染之外的操作：网络请求、定时器、写本地存储、改全局状态。",
+          "点名副作用，AI 才会顺带写清理函数，避免重复请求与泄漏。",
+          "useEffect、watch 里发请求或监听事件时。"],
+        ["响应式", "Reactivity",
+          "数据变化后自动触发依赖它的界面重新更新。",
+          "知道依赖追踪怎么工作，AI 写的更新逻辑才不会漏更新、死循环。",
+          "解释为什么改了数据视图没更新，或更新了两次。"],
+        ["事件冒泡", "Event Bubbling",
+          "事件从被点击的元素出发，沿祖先链逐层向上传递。",
+          "会描述冒泡和「阻止冒泡」，AI 才能准确锁定点击不生效的原因。",
+          "点击穿透、父元素误触发点击的排查。"],
+        ["事件委托", "Event Delegation",
+          "把监听器绑在共同的父元素上，用事件目标判断具体子项。",
+          "说出「事件委托」，AI 会给到更省内存、对新元素自动生效的写法。",
+          "长列表、动态生成的按钮。"],
+        ["选择器", "Selector",
+          "CSS 中匹配元素的表达式，如类选择器、ID 选择器、属性选择器。",
+          "精确描述选择器，能避免 AI 给出一个覆盖全站的通配规则。",
+          "写样式或定位页面元素时。"],
+        ["盒模型", "Box Model",
+          "元素由内容、内边距、边框、外边距四层组成的尺寸模型。",
+          "一句「box-sizing 是 border-box 吗」就能省掉一整轮来回猜测。",
+          "布局宽度对不上、元素莫名撑大的时候。"],
+        ["弹性布局", "Flexbox",
+          "一维的弹性布局模型，适合一行或一列内的对齐与分配空间。",
+          "说清用 flex 还是 grid，AI 给的布局代码通常一次就对。",
+          "导航栏、工具栏、卡片内对齐。"],
+        ["网格布局", "CSS Grid",
+          "二维网格布局模型，可同时控制行与列。",
+          "指定布局模型后，AI 就不会乱用浮动或绝对定位去凑。",
+          "页面整体分区、规则排版。"],
+        ["响应式设计", "Responsive Design",
+          "用同一套代码适配不同屏幕尺寸与方向。",
+          "讲清目标设备与断点，AI 的媒体查询才不会互相打架。",
+          "移动端兼容、断点适配。"],
+        ["语义化 HTML", "Semantic HTML",
+          "用 header、nav、main、article 等有含义的标签表达内容结构。",
+          "直接说「用语义化标签」，比描述一堆 div 结构更能让 AI 写对。",
+          "页面结构搭建、SEO 与无障碍改进。"],
+        ["无障碍", "Accessibility (a11y)",
+          "让使用读屏、键盘或辅助设备的用户也能正常使用页面。",
+          "AI 默认常常忽略它，点出 a11y 才会让它补上 aria 与键盘支持。",
+          "表单、弹窗焦点管理、图片替代文本。"],
+        ["跨域", "CORS",
+          "浏览器限制页面请求其他源资源的规则，CORS 是通过响应头放行的机制。",
+          "说 CORS 而不是「接口不通」，AI 才会从响应头找答案，而不是乱改请求代码。",
+          "前后端联调时控制台报 blocked by CORS policy。"],
+        ["Cookie", "Cookie",
+          "网站存在浏览器里、每次同源请求都会自动带上的小段数据。",
+          "说清是 Cookie 还是 localStorage，AI 的登录态方案才不会用错地方。",
+          "登录态、会话标识、用户偏好。"],
+        ["本地存储", "localStorage",
+          "浏览器提供的键值对持久存储，不会随请求发送给服务器。",
+          "指明存储位置，避免 AI 把令牌等敏感信息随手放进去。",
+          "主题偏好、草稿、非敏感的缓存。"],
+        ["构建工具", "Bundler",
+          "把模块源码打包、压缩成浏览器可加载产物的工具，如 Vite、Webpack。",
+          "报得出工具名和版本，AI 才会给出对应该版本的配置写法。",
+          "项目初始化、打包报错、路径别名配置。"],
+        ["树摇", "Tree Shaking",
+          "构建时把没有被引用到的导出代码摇掉，减小产物体积。",
+          "想减肥时说出 tree shaking，比「让包小一点」精准得多。",
+          "引入大型库后排查包体积。"],
+        ["热更新", "HMR (Hot Module Replacement)",
+          "开发时改动代码后，不刷新整页就替换掉对应模块。",
+          "提到 HMR，AI 就知道你在开发态排查，不会给生产构建的答案。",
+          "调样式、调组件时的即时预览。"],
+        ["核心网页指标", "Core Web Vitals",
+          "衡量加载、交互与视觉稳定的三项指标：LCP、INP、CLS。",
+          "报出指标名，AI 的优化建议才不会跑偏成「少用 JS」这种空话。",
+          "性能验收、Lighthouse 报告解读。"],
+        ["懒加载", "Lazy Loading",
+          "图片、组件或路由等到真正需要时才加载。",
+          "说得出懒加载，AI 给的方案才会落到具体 API 上。",
+          "长页面图片、路由按需分包。"],
+        ["防抖", "Debounce",
+          "事件连续触发时，等它停下来一小段时间后才执行一次。",
+          "和节流分清楚，AI 才不会把这两种完全不同的写法搞混。",
+          "搜索框联想、窗口尺寸变化。"],
+        ["节流", "Throttle",
+          "固定时间间隔内最多执行一次，不管中间触发多少次。",
+          "说节流而不是「限制一下频率」，AI 才会用对策略。",
+          "滚动监听、拖拽移动上报。"],
+        ["请求竞态", "Race Condition",
+          "多个异步请求返回顺序不确定，后发先回的旧结果覆盖了新结果。",
+          "说出「竞态」，AI 才会想到取消旧请求或比对请求序号，而不是加延时。",
+          "搜索框连续输入触发多次联想请求。"],
+        ["水合", "Hydration",
+          "服务端渲染出的 HTML 在浏览器里接上事件、真正变成可交互的过程。",
+          "报出这个词，AI 才会往「服务端与客户端渲染结果不一致」的方向排查。",
+          "Next、Nuxt 项目报 hydration mismatch 警告。"],
+        ["服务端渲染", "Server-Side Rendering (SSR)",
+          "在服务器上先生成 HTML 再发给浏览器，减少首屏等待并利于 SEO。",
+          "说清要 SSR 还是 SSG，AI 选的框架方案才不会南辕北辙。",
+          "首屏速度与搜索收录要求高的站点。"],
+        ["静态站点生成", "Static Site Generation (SSG)",
+          "构建时就把页面渲染成静态 HTML，访问时直接取文件。",
+          "讲清内容更新频率，AI 才会建议合适的方案而不是一律用服务端渲染。",
+          "文档站、博客、营销页。"],
+        ["单页应用", "Single Page Application (SPA)",
+          "首屏加载后由 JavaScript 接管路由与页面切换，不整页刷新。",
+          "明确是 SPA 还是多页应用，AI 讨论路由和鉴权时才有共同前提。",
+          "后台管理系统、交互密集的 Web 应用。"],
+        ["客户端路由", "Client-Side Routing",
+          "用浏览器 History API 在前端切换视图，URL 变化但不发整页请求。",
+          "点明是客户端路由，AI 就不会给出需要后端配合的整页跳转方案。",
+          "页面跳转、路由守卫、深链接。"],
+        ["状态管理", "State Management",
+          "把跨组件共享的数据集中管理的方式，如 Redux、Pinia。",
+          "说出用哪种方案，AI 的样板代码才符合项目约定。",
+          "登录用户、购物车、主题等全局状态。"],
+        ["Polyfill", "Polyfill",
+          "为旧浏览器补齐新版 API 的垫片代码。",
+          "提到兼容目标，AI 才会提醒补垫片而不是直接假设新 API 可用。",
+          "需要兼容老版本浏览器时。"]
+      ]
+    },
+    {
+      id: "gamedev", num: "09", name: "游戏开发", en: "Game Development",
+      intro: "每帧都在跑的语言：循环、碰撞、渲染与手感。",
+      terms: [
+        ["游戏循环", "Game Loop",
+          "游戏每帧重复执行「处理输入、更新逻辑、渲染画面」的主循环。",
+          "说出游戏循环，AI 才知道代码该挂在哪一步，而不是乱开定时器。",
+          "任何游戏项目的主入口。"],
+        ["帧率", "FPS (Frames Per Second)",
+          "每秒渲染的画面数，是流畅度的直接体现。",
+          "用 FPS 说话，AI 才会围绕帧预算给优化方案。",
+          "性能优化、掉帧投诉。"],
+        ["增量时间", "Delta Time",
+          "两帧之间经过的时间，用来让移动速度不受帧率影响。",
+          "提到 delta time，AI 写的运动逻辑才不会在不同帧率下快慢不一。",
+          "角色移动、动画计时。"],
+        ["固定时间步长", "Fixed Timestep",
+          "逻辑与物理以固定时间间隔更新，与渲染帧率解耦。",
+          "说清步长策略，AI 才不会把物理更新写进可变帧率的渲染回调里。",
+          "物理模拟、联机同步、回放。"],
+        ["游戏引擎", "Game Engine",
+          "提供渲染、物理、音频、资源管理等基础设施的软件框架，如 Unity、Unreal、Godot。",
+          "报出引擎名和版本，AI 给的 API 与写法才对得上。",
+          "选型与引擎特定 API 提问。"],
+        ["游戏对象", "GameObject",
+          "场景中的一个实体节点，上面挂着若干组件。",
+          "用引擎的术语描述结构，AI 才会用对概念而不是泛泛的「对象」。",
+          "场景搭建、实例化管理。"],
+        ["预制体", "Prefab",
+          "预先做好的可复用对象模板，可以批量实例化。",
+          "说出 prefab，AI 才会给实例化与复用的方案而不是复制粘贴。",
+          "子弹、敌人、道具的批量生成。"],
+        ["场景", "Scene",
+          "游戏中的一个独立关卡或界面集合。",
+          "明确场景边界，AI 的加载与初始化代码才放对位置。",
+          "切关卡、加载新地图。"],
+        ["实体组件系统", "ECS (Entity-Component-System)",
+          "用「实体 ID + 组件数据 + 系统逻辑」组织游戏对象，重数据而非继承。",
+          "这个架构术语一说，AI 就会按 component 与 system 拆分，而不是给你深浅继承链。",
+          "大量同类对象需要高性能更新时。"],
+        ["精灵", "Sprite",
+          "2D 游戏中用于显示的一张图或一段动画帧。",
+          "说出 sprite 与帧动画，AI 才会用正确的 2D 渲染方式。",
+          "角色、特效、UI 图标。"],
+        ["瓦片地图", "Tilemap",
+          "用网格瓦片拼成的 2D 地图及配套碰撞层。",
+          "点名 tilemap，AI 的碰撞与图块逻辑才不会写歪。",
+          "平台跳跃、俯视角 RPG 的关卡。"],
+        ["碰撞体", "Collider",
+          "决定物体参与碰撞检测的形状组件。",
+          "分清 collider 与渲染图形，AI 才不会把碰撞写进贴图尺寸。",
+          "角色撞墙、子弹命中。"],
+        ["刚体", "Rigidbody",
+          "让物体受物理引擎驱动的组件，带质量、重力与速度。",
+          "说出刚体与运动学模式，AI 的物理代码才不会和手动位移打架。",
+          "掉落、推力、布娃娃系统。"],
+        ["命中盒", "Hitbox",
+          "用来判定攻击命中或受击范围的区域，常与外观分离。",
+          "能把 hitbox 与受击盒分开讲，AI 的判定逻辑才会写对。",
+          "格斗、动作游戏的判定。"],
+        ["射线检测", "Raycast",
+          "从一点沿方向发出一条线，检测它与哪些碰撞体相交。",
+          "说出 raycast，AI 才会用引擎自带查询而不是自己算。",
+          "视线判定、鼠标点选、地面检测。"],
+        ["寻路", "Pathfinding",
+          "在带权地图上找从起点到终点的可行路径。",
+          "说出 A* 或寻路网格，AI 的回答才会落到具体算法上。",
+          "NPC 移动、点击寻路。"],
+        ["导航网格", "NavMesh",
+          "预先烘焙出的可行走区域网格，供寻路与避障使用。",
+          "提 NavMesh，AI 才会提醒烘焙与寻路代理的设置。",
+          "3D 场景中的 NPC 导航。"],
+        ["有限状态机", "Finite State Machine (FSM)",
+          "把对象行为拆成若干状态和状态切换条件的模型。",
+          "说出状态机，AI 才会把切换条件列清楚，而不是堆一堆 if。",
+          "角色待机、奔跑、攻击的状态切换。"],
+        ["行为树", "Behavior Tree",
+          "用树形节点组织 NPC 决策逻辑的模型。",
+          "点明行为树，AI 输出的结构才符合节点式设计。",
+          "敌人 AI、Boss 行为。"],
+        ["着色器", "Shader",
+          "在 GPU 上运行、决定像素或顶点如何着色的小程序。",
+          "说出 shader 的类型（顶点、片元），AI 才会给出对的写法。",
+          "特殊材质、后处理、性能优化。"],
+        ["材质", "Material",
+          "着色器与贴图、参数组合出的外观描述。",
+          "分清材质与着色器，AI 改外观时才不会改错层。",
+          "更换表面质感。"],
+        ["纹理", "Texture",
+          "贴在模型或精灵表面的位图数据。",
+          "说清纹理尺寸与格式，AI 才会给出合适的导入设置。",
+          "贴图导入、压缩格式选择。"],
+        ["渲染管线", "Render Pipeline",
+          "从场景数据到最终画面的一系列渲染步骤。",
+          "知道管线阶段，AI 的性能建议才指向正确的环节。",
+          "选渲染路径、排查画面问题。"],
+        ["绘制调用与批处理", "Draw Call / Batching",
+          "每次让 GPU 画一批网格的调用，以及把多次绘制合并的能力。",
+          "说 draw call 而不是「卡」，AI 才会给出合并、图集、实例化这类真办法。",
+          "同屏物体过多导致卡顿时。"],
+        ["细节层次", "LOD (Level of Detail)",
+          "按视距切换模型的精细程度。",
+          "提 LOD，AI 的优化方案才会落到具体设置。",
+          "开放世界、大量远景模型。"],
+        ["视锥裁剪", "Frustum Culling",
+          "只渲染在摄像机视野内的物体。",
+          "说出这个词，AI 才明白你问的是可见性剔除而不是贴图问题。",
+          "大场景中排查渲染开销。"],
+        ["粒子系统", "Particle System",
+          "用大量小粒子模拟火焰、烟雾、爆裂等效果的系统。",
+          "点明粒子系统，AI 才按它的参数模型给建议。",
+          "特效制作。"],
+        ["补间动画", "Tween",
+          "在起止值之间按缓动曲线自动插值，生成动画。",
+          "说 tween 与缓动，AI 才会给插值方案而不是手写定时器。",
+          "UI 弹窗、属性过渡。"],
+        ["对象池", "Object Pool",
+          "预先创建并循环复用一批对象，避免频繁创建销毁。",
+          "说出对象池，AI 才会给复用方案而不是每个对象都重新创建。",
+          "子弹、敌人、特效的频繁生成。"],
+        ["空间划分", "Spatial Partition",
+          "把空间切成格子或树结构，加速碰撞与邻近查询。",
+          "提空间划分，AI 的性能方案才具体。",
+          "大量单位同时碰撞检测。"],
+        ["游戏手感", "Game Feel",
+          "输入与反馈之间的响应、动画、音效等综合体验。",
+          "说出「手感」，AI 才会提出具体参数和反馈手段而不是泛泛而谈。",
+          "调跳跃、打击手感。"],
+        ["核心循环", "Core Loop",
+          "玩家反复进行的那组核心动作与回报。",
+          "说清核心循环，AI 提的系统设计才不会偏离主线。",
+          "设计玩法、命名系统时。"],
+        ["数值平衡", "Balancing",
+          "调整属性、概率、数值曲线来保证难度与公平。",
+          "说出「平衡」，AI 才会从曲线与概率角度给建议。",
+          "配表、技能与掉落调整。"],
+        ["关卡设计", "Level Design",
+          "安排地图空间、节奏与挑战的设计工作。",
+          "点明关卡设计，AI 的提示词和规格模板都更有针对性。",
+          "做新关卡、写关卡规格。"],
+        ["模组", "Mod",
+          "玩家或社区对游戏内容做的修改与扩展。",
+          "提出 mod 兼容性要求，AI 才会考虑数据与扩展点的设计。",
+          "开放模组接口、排查模组冲突。"]
+      ]
+    },
+    {
+      id: "mobile", num: "10", name: "移动端开发", en: "Mobile Development",
+      intro: "在别人的系统上开发：签名、权限、生命周期与商店规则。",
+      terms: [
+        ["原生应用", "Native App",
+          "用平台官方语言与 SDK 开发的应用，如 Swift 的 iOS 应用、Kotlin 的 Android 应用。",
+          "说清是原生还是跨平台，AI 才会给对应平台的语言与 API。",
+          "需要完整系统能力与最佳性能时。"],
+        ["混合应用", "Hybrid App",
+          "把网页应用包进 WebView 外壳、用前端技术开发的应用。",
+          "点名 WebView 与桥接，AI 的通信方案才不会给错。",
+          "复用 Web 代码快速上架。"],
+        ["跨平台框架", "Cross-Platform Framework",
+          "一套代码编译到多端的技术，如 Flutter、React Native。",
+          "说清框架名和版本，AI 才会用对该框架的组件与原生桥接方式。",
+          "小团队同时上线双端。"],
+        ["安全区", "Safe Area",
+          "屏幕上刘海、圆角、底部横条等不应被内容遮挡的区域。",
+          "说出 safe area，AI 才会补上 inset 适配而不会写死 padding。",
+          "全面屏适配、底部按钮被遮住时。"],
+        ["包名", "Bundle ID / Application ID",
+          "应用在商店与设备上的唯一标识，通常形如反域名。",
+          "说明包名规则，AI 的配置和推送配置才不会填错。",
+          "申请证书、推送配置、上架。"],
+        ["代码签名", "Code Signing",
+          "用开发者证书给安装包签名，证明来源与完整性。",
+          "说出签名，AI 才会从证书、描述文件这条线上排查而不是怀疑代码。",
+          "真机调试、上架审核、打包报错。"],
+        ["权限申请", "Permission",
+          "访问相机、定位、通知等敏感能力前向用户征得同意的机制。",
+          "说清权限时机，AI 才会把申请和拒绝后的降级逻辑一起写好。",
+          "首次打开相机、定位开关。"],
+        ["推送通知", "Push Notification",
+          "由服务器经系统推送通道发到设备的通知。",
+          "说出推送通道，AI 才不会把它和本地通知或轮询混为一谈。",
+          "消息提醒、运营触达。"],
+        ["应用生命周期", "App Lifecycle",
+          "应用在前台、后台、挂起、被系统回收等状态间的转换。",
+          "提生命周期状态，AI 才会把状态恢复与释放逻辑写对。",
+          "切后台时暂停音频、回前台时刷新数据。"],
+        ["深度链接", "Deep Link",
+          "通过 URL 直接打开应用内指定页面的机制。",
+          "说出 deep link，AI 才会考虑未安装与已安装两种情况的处理。",
+          "分享链接、扫码跳转、推送落地页。"],
+        ["应用商店审核", "App Store Review",
+          "应用上架或更新前，平台对合规、隐私与质量的审核流程。",
+          "知道审核规则，才能让 AI 检查隐私声明与权限用途描述是否齐全。",
+          "首次上架、隐私政策更新。"],
+        ["崩溃上报", "Crash Reporting",
+          "自动收集崩溃堆栈、设备与版本信息的机制。",
+          "贴出崩溃报告，AI 才能按真实堆栈定位，而不是靠猜。",
+          "线上用户闪退排查。"]
+      ]
+    },
+    {
+      id: "backend", num: "11", name: "后端与数据库", en: "Backend & Databases",
+      intro: "接口、数据与一致性：服务器那一侧的基本词汇。",
+      terms: [
+        ["API", "Application Programming Interface",
+          "服务对外暴露的接口集合，约定调用方式与输入输出。",
+          "把 API 当作契约讲清楚，AI 的客户端与服务端代码才能对上。",
+          "设计前后端接口、描述数据形状时。"],
+        ["REST", "Representational State Transfer",
+          "以资源与 HTTP 动词（GET、POST 等）组织的接口风格。",
+          "说出 REST，AI 才会按资源路径与状态码给设计，而不是全塞进一个接口。",
+          "设计 CRUD 接口。"],
+        ["GraphQL", "GraphQL",
+          "由客户端声明需要哪些字段、一次请求取回所需数据的查询接口。",
+          "点明 GraphQL，AI 才会写 schema 与 resolver 而不是 REST 路由。",
+          "前端要灵活组合数据时。"],
+        ["gRPC", "gRPC",
+          "基于 HTTP/2 与 Protobuf 的高性能远程调用协议。",
+          "提 gRPC，AI 才会从 .proto 与生成的客户端代码讲起。",
+          "服务间内部调用、需要强类型契约。"],
+        ["中间件", "Middleware",
+          "在请求进入业务处理前后统一执行的逻辑，如鉴权、日志、跨域。",
+          "说「中间件」而不是「每个接口里都写一遍」，AI 才会给可复用的方案。",
+          "加统一鉴权、请求日志时。"],
+        ["鉴权与授权", "Authentication & Authorization",
+          "鉴权确认你是谁，授权决定你能做什么。",
+          "把两者分开说，AI 才不会把登录和权限检查混在一起。",
+          "登录、角色权限管理。"],
+        ["JWT", "JSON Web Token",
+          "用签名保证内容不被篡改的一段令牌，常用于无状态登录。",
+          "点明 JWT，AI 才会提醒过期、刷新与不要放敏感信息。",
+          "前后端分离的登录态。"],
+        ["限流", "Rate Limiting",
+          "限制单位时间内允许的请求次数。",
+          "说出限流，AI 给的方案才会落到令牌桶或滑动窗口这类算法上。",
+          "防止接口被刷、爬虫防护。"],
+        ["消息队列", "Message Queue",
+          "让生产者与消费者通过异步消息通信的中间件。",
+          "说「异步任务」还是「消息队列」，AI 的架构建议深度完全不同。",
+          "发送邮件、削峰填谷、异步任务。"],
+        ["事务", "Transaction",
+          "一组操作要么全部成功、要么全部回滚的数据库机制。",
+          "点出事务边界，AI 才会上 ACID 而不是分步提交。",
+          "扣款与加余额、订单与库存同时更新。"],
+        ["索引", "Index",
+          "数据库为加速查询建立的数据结构。",
+          "说清索引，AI 才会让你先看执行计划而不是盲目加字段。",
+          "慢查询排查、表结构设计。"],
+        ["主键与外键", "Primary Key / Foreign Key",
+          "主键唯一标识一行，外键引用另一张表的记录。",
+          "说出约束类型，AI 给的表结构和级联规则才正确。",
+          "表结构设计、关联查询。"],
+        ["ORM", "Object-Relational Mapping",
+          "把数据表映射成程序对象的库，如 SQLAlchemy、Prisma。",
+          "说得出 ORM 名，AI 才会用对的模型写法而不是手写 SQL。",
+          "用代码而不是 SQL 操作数据库。"],
+        ["数据库迁移", "Migration",
+          "用版本化的脚本记录并执行表结构变更。",
+          "点出 migration，AI 才会给可回滚的变更方案而不是直接改线上表。",
+          "加字段、改表、上线前升级数据库。"],
+        ["N+1 查询问题", "N+1 Query Problem",
+          "查完列表后又对每一项各发一次查询，导致查询次数爆炸。",
+          "说得出这个词，AI 才会往预加载与批量查询上改。",
+          "列表页加载慢、ORM 排查。"],
+        ["幂等", "Idempotency",
+          "同一个请求执行多次，结果与执行一次相同。",
+          "说出幂等，AI 才会设计去重键或唯一约束而不是只做防抖。",
+          "支付重试、消息重复投递。"],
+        ["反向代理", "Reverse Proxy",
+          "位于服务器前端的转发层，负责转发请求、HTTPS、负载均衡等。",
+          "说清请求路径，AI 的转发与路径重写规则才不会配错。",
+          "Nginx、网关配置。"],
+        ["负载均衡", "Load Balancing",
+          "把请求分发给多个后端实例的策略。",
+          "讲清流量模型，AI 才会在扩容与健康检查上给对建议。",
+          "扩容、高可用部署。"],
+        ["CAP 定理", "CAP Theorem",
+          "分布式系统中一致性、可用性、分区容忍三者不可同时兼得。",
+          "提 CAP，AI 的选型讨论才会落到取舍而不是绝对答案。",
+          "数据库选型、分布式设计讨论。"],
+        ["最终一致性", "Eventual Consistency",
+          "不保证立刻一致，但保证过一段时间后数据会达到一致。",
+          "说清一致性要求，AI 才会选择异步同步并补上对账。",
+          "跨库同步、缓存更新。"],
+        ["Webhook", "Webhook",
+          "当事件发生时，服务主动向事先登记的 URL 发请求通知。",
+          "说 webhook，AI 才会写接收端的签名校验与重试处理。",
+          "支付回调、CI 触发、机器人消息。"],
+        ["序列化", "Serialization",
+          "把内存对象转换成可传输或可存储的格式，如 JSON、二进制。",
+          "指明序列化格式，AI 才会给对的库与字段映射。",
+          "接口序列化、缓存存储。"]
+      ]
+    },
+    {
+      id: "devops", num: "12", name: "DevOps 与运维", en: "DevOps & SRE",
+      intro: "把软件送上线并守住的词汇：流水线、部署、可观测性。",
+      terms: [
+        ["DevOps", "DevOps",
+          "让开发与运维协作、通过自动化打通交付流程的方法论。",
+          "说出 DevOps，AI 的建议才会围绕自动化与协作而不是单点工具。",
+          "讨论发布流程时。"],
+        ["基础设施即代码", "Infrastructure as Code (IaC)",
+          "用配置文件描述并管理服务器、网络等基础设施。",
+          "说 IaC 而不是「去控制台点一下」，AI 才会给可复用的配置代码。",
+          "Terraform、云资源编排。"],
+        ["容器", "Container",
+          "把应用与依赖打包在一起的轻量隔离运行环境。",
+          "说出容器，AI 才会给 Dockerfile 或 compose 方案而不是「装环境」。",
+          "统一开发环境与线上环境。"],
+        ["镜像", "Image",
+          "容器的只读模板，包含运行所需的文件与配置。",
+          "分清镜像与容器，AI 的构建与发布步骤才不会说错。",
+          "构建、推送、拉取镜像。"],
+        ["编排", "Orchestration",
+          "管理多个容器的部署、扩缩容与自愈，如 Kubernetes。",
+          "说清编排平台，AI 的 YAML 才会符合对应语法。",
+          "多服务部署、滚动更新。"],
+        ["部署流水线", "Deployment Pipeline",
+          "从提交代码到构建、测试、部署的自动化步骤。",
+          "说 pipeline 而不是「自动发布」，AI 才会给分阶段的配置。",
+          "CI/CD 配置、发布卡点。"],
+        ["环境变量", "Environment Variable",
+          "操作系统传给进程的键值配置，常用来注入密钥与开关。",
+          "说环境变量，AI 才不会把密钥写进代码。",
+          "区分开发与生产配置。"],
+        ["蓝绿部署", "Blue-Green Deployment",
+          "同时保留两套环境，验证新版本后再切换流量。",
+          "说出部署策略，AI 才会按对应切换步骤给方案。",
+          "零停机发布、快速回退。"],
+        ["金丝雀发布", "Canary Release",
+          "先让一小部分流量访问新版本，观察没问题再逐步放量。",
+          "说 canary，AI 才会考虑流量比例与监控回滚条件。",
+          "上线有风险的功能。"],
+        ["滚动更新", "Rolling Update",
+          "逐个把旧实例替换为新实例，过程中服务不中断。",
+          "点明策略，AI 才会设置就绪探针与最大不可用数。",
+          "Kubernetes Deployment 更新。"],
+        ["服务等级目标", "SLO (Service Level Objective)",
+          "对服务质量（如可用性、延迟）设定的目标值。",
+          "讲出 SLO，AI 才会帮你设计 SLI 与告警而不是拍脑袋设阈值。",
+          "运维验收、告警阈值设定。"],
+        ["错误预算", "Error Budget",
+          "在 SLO 允许范围内可以消耗的失败额度。",
+          "提错误预算，AI 才能理解你为什么要放慢发布。",
+          "决定发版节奏、稳定性取舍。"],
+        ["可观测性", "Observability",
+          "通过日志、指标、追踪推断系统内部状态的能力。",
+          "说出可观测性，AI 才会从三类信号分别给方案，而不是只说打日志。",
+          "线上故障排查。"],
+        ["链路追踪", "Tracing",
+          "为一次请求在各服务间流转的路径和耗时打点。",
+          "说 tracing 而不是「查日志」，AI 才会给 trace id 传递与 span 设计。",
+          "微服务慢请求、跨服务排错。"],
+        ["无服务器", "Serverless",
+          "不用自己管服务器、按调用计费的运行方式，如函数计算。",
+          "说清 Serverless，AI 才会注意冷启动与无状态限制。",
+          "低频接口、定时任务。"],
+        ["密钥管理", "Secrets Management",
+          "集中存储并注入密钥、令牌等敏感配置的做法。",
+          "说出密钥管理，AI 才会给 vault 或环境注入方案而不是把密钥写死。",
+          "部署时注入数据库密码、API key。"]
+      ]
+    },
+    {
+      id: "embedded", num: "13", name: "嵌入式与系统底层", en: "Embedded & Systems",
+      intro: "贴着硬件写代码时的词汇：中断、寄存器、实时性。",
+      terms: [
+        ["固件", "Firmware",
+          "烧录在设备只读或闪存里、直接控制硬件的软件。",
+          "说固件而不是「程序」，AI 才会从启动流程与内存布局考虑。",
+          "升级设备、排查启动问题。"],
+        ["微控制器", "MCU (Microcontroller Unit)",
+          "集成了处理器、内存与外设接口的单芯片计算机。",
+          "报出具体型号，AI 才能按它的数据手册给寄存器与库写法。",
+          "单片机项目选型、引脚分配。"],
+        ["GPIO", "General-Purpose Input/Output",
+          "通用输入输出引脚，可读取电平或输出高低电平。",
+          "说 GPIO 与电平，AI 才会给对引脚配置而不是泛泛的「控制硬件」。",
+          "点亮 LED、读取按键。"],
+        ["中断", "Interrupt",
+          "硬件或软件事件打断当前执行，转而运行中断服务程序。",
+          "说出中断与中断服务函数，AI 才会提醒别在中断里做耗时操作。",
+          "按键触发、定时器、串口接收。"],
+        ["轮询", "Polling",
+          "在循环里反复主动检查某个状态是否变化。",
+          "分清轮询与中断，AI 的代码结构才合理。",
+          "读传感器、等待标志位。"],
+        ["实时操作系统", "RTOS",
+          "能保证任务在确定时间内得到响应的操作系统。",
+          "说 RTOS 而不是「操作系统」，AI 才会用任务、优先级、队列来设计。",
+          "多任务控制、电机与传感器并发。"],
+        ["裸机", "Bare Metal",
+          "不跑操作系统、直接操作硬件寄存器的程序形态。",
+          "说清楚有没有 RTOS，AI 给的架构建议完全不同。",
+          "资源极小的单片机项目。"],
+        ["交叉编译", "Cross Compilation",
+          "在电脑上编译出目标芯片可运行的代码。",
+          "说出目标架构与工具链，AI 才会给对的编译参数。",
+          "搭建工具链、编译固件。"],
+        ["硬件抽象层", "HAL (Hardware Abstraction Layer)",
+          "用统一接口封装不同芯片的硬件操作，屏蔽底层差异。",
+          "说出 HAL，AI 才会把硬件操作与业务逻辑分层。",
+          "跨芯片移植。"],
+        ["寄存器", "Register",
+          "芯片内用于配置与读取硬件状态的专用存储单元。",
+          "说出寄存器名或数据手册章节，AI 才给得出准确的配置位。",
+          "配时钟、查外设状态。"],
+        ["看门狗", "Watchdog",
+          "程序卡死时自动触发复位的倒计时电路。",
+          "提看门狗，AI 才会提醒在合适位置喂狗而不是在中断里喂。",
+          "防止设备死机。"],
+        ["DMA", "Direct Memory Access",
+          "让外设与内存直接搬运数据、不占用 CPU 的机制。",
+          "说出 DMA，AI 才会考虑缓冲区与传输完成回调。",
+          "串口高速接收、ADC 采样。"],
+        ["内存对齐", "Memory Alignment",
+          "数据在内存中按地址为数据类型大小的整数倍存放。",
+          "说清楚对齐要求，AI 才会给 packed 与填充的正确写法。",
+          "结构体内存布局、协议解析。"],
+        ["未定义行为", "Undefined Behavior (UB)",
+          "语言标准未规定结果的操作，编译器可以做任何事。",
+          "说出 UB，AI 才会从根因消除而不是靠「碰巧能跑」。",
+          "越界访问、有符号溢出、悬垂指针。"],
+        ["总线协议", "UART / SPI / I2C",
+          "芯片与外设之间通信的常用串行协议。",
+          "报出具体协议，AI 的时序与驱动代码才对得上。",
+          "接传感器、屏幕、存储芯片。"],
+        ["数据竞争", "Data Race",
+          "多个执行流同时读写同一块数据且缺少同步。",
+          "说数据竞争，AI 才会建议用原子操作或临界区。",
+          "中断与主循环共用一个变量时。"]
+      ]
+    },
+    {
+      id: "mldata", num: "14", name: "数据与机器学习工程", en: "ML & Data Engineering",
+      intro: "把数据变成模型的流程词汇：特征、划分、泄漏与评估。",
+      terms: [
+        ["数据管道", "Data Pipeline",
+          "把数据从来源经过清洗、转换后送到目标的一串处理步骤。",
+          "说清管道结构，AI 才会给可调度的 DAG 式设计。",
+          "每日数据同步、特征计算。"],
+        ["ETL", "Extract, Transform, Load",
+          "抽取、转换、加载：把数据从源系统搬到分析系统的经典流程。",
+          "说 ETL 而不是「导数据」，AI 才会分步骤给方案。",
+          "数仓同步、报表数据。"],
+        ["数据仓库", "Data Warehouse",
+          "面向分析、结构化存储历史数据的系统。",
+          "说清数仓与业务库的区别，AI 才会按分析场景建表。",
+          "报表、指标统计。"],
+        ["数据湖", "Data Lake",
+          "原样存储海量原始数据、按需处理的存储方式。",
+          "点名数据湖，AI 才会考虑文件组织与分区。",
+          "存放日志、图片、训练集。"],
+        ["特征", "Feature",
+          "输入给模型的单个可度量属性。",
+          "说「特征」而不是「字段」，AI 才会进入建模语境。",
+          "特征选择、数据预处理。"],
+        ["特征工程", "Feature Engineering",
+          "从原始数据构造、筛选和变换出对模型有用的特征。",
+          "说特征工程，AI 才会给变换与派生特征的思路。",
+          "模型效果提升、数据预处理。"],
+        ["数据集划分", "Train / Validation / Test Split",
+          "把数据分成训练、验证、测试三份，避免用测试数据调参。",
+          "讲清划分比例与方式，AI 的评估代码才不会把测试集泄漏进来。",
+          "模型评估、防止过拟合。"],
+        ["过拟合", "Overfitting",
+          "模型把训练数据背得太熟，在新数据上表现变差。",
+          "说出过拟合，AI 才会往正则化、早停、更多数据上想。",
+          "训练精度高但验证差。"],
+        ["损失函数", "Loss Function",
+          "衡量模型预测与真实值差距的函数，训练目标就是让它变小。",
+          "贴出 loss 名称与曲线，AI 的诊断才有依据。",
+          "训练不收敛、loss 曲线异常。"],
+        ["超参数", "Hyperparameter",
+          "训练前人为设定的参数，如学习率、批大小。",
+          "说清超参数与模型参数的区别，AI 的调参建议才不跑偏。",
+          "调参、复现实验。"],
+        ["数据泄漏", "Data Leakage",
+          "训练时不小心把预测目标的信息或测试数据混了进来。",
+          "说出泄漏，AI 才会检查划分与预处理顺序而不是继续加模型复杂度。",
+          "时间序列切分、预处理放错位置。"],
+        ["基线", "Baseline",
+          "作为对照的简单方法或已有指标。",
+          "有基线，AI 给的改进才可衡量。",
+          "判断新模型是否值得上线。"],
+        ["实验追踪", "Experiment Tracking",
+          "记录每次训练的参数、指标与产物，便于比较与复现。",
+          "说实验追踪，AI 才会建议把配置与结果版本化。",
+          "多个实验对比、复现结果。"],
+        ["推理", "Inference",
+          "用训练好的模型对新数据做预测。",
+          "分清训练与推理，AI 才会按服务方式给优化建议。",
+          "上线服务、批量打分。"],
+        ["数据漂移", "Data Drift",
+          "线上输入数据的分布随时间偏离训练时的分布。",
+          "说出漂移，AI 才会建议监控数据分布与定期重训。",
+          "模型上线后效果下降。"],
+        ["A/B 测试", "A/B Testing",
+          "把用户随机分组，对比两个版本的实际效果。",
+          "讲清指标与分组，AI 才会帮你设计样本量与判定标准。",
+          "新功能、新模型上线验证。"]
+      ]
     }
   ];
 
@@ -1076,10 +1897,10 @@
   DATA.forEach(function (cat, ci) {
     cat.terms.forEach(function (t, ti) {
       var item = {
-        cn: t[0], en: t[1], desc: t[2], why: t[3],
+        cn: t[0], en: t[1], desc: t[2], why: t[3], scene: t[4] || "",
         catId: cat.id, catName: cat.name,
         id: "t-" + cat.id + "-" + (ti + 1),
-        hay: (t[0] + " " + t[1] + " " + t[2] + " " + t[3] + " " + cat.name).toLowerCase()
+        hay: (t[0] + " " + t[1] + " " + t[2] + " " + t[3] + " " + (t[4] || "") + " " + cat.name + " " + cat.en).toLowerCase()
       };
       cat.list = cat.list || [];
       cat.list.push(item);
@@ -1094,6 +1915,10 @@
   var qEl = document.getElementById("q");
   var statEl = document.getElementById("stat-terms");
   statEl.textContent = ALL.length;
+  var statCatsEl = document.getElementById("stat-cats");
+  if (statCatsEl) statCatsEl.textContent = CATS.length;
+  var tocEl = document.getElementById("toc");
+  var indexEl = document.getElementById("index");
 
   var state = { cat: "all", q: "" };
 
@@ -1124,11 +1949,55 @@
     chipsEl.innerHTML = html;
   }
 
+  function setChip(catId) {
+    Array.prototype.forEach.call(chipsEl.children, function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-cat") === catId ? "true" : "false");
+    });
+  }
+
+  function buildTOC() {
+    var html = '<p class="toc-title">目录 · ' + CATS.length + ' 个主题 / ' + ALL.length + ' 个术语（点击跳转）</p><div class="toc-grid">';
+    CATS.forEach(function (c) {
+      html += '<a href="#cat-' + c.id + '"><span class="n">' + c.num + "</span><span>" + esc(c.name)
+        + '</span><span class="c">' + c.total + "</span></a>";
+    });
+    html += "</div>";
+    tocEl.innerHTML = html;
+  }
+
+  function buildIndex() {
+    var groups = {};
+    ALL.forEach(function (t) {
+      var ch = String(t.en || "").charAt(0).toUpperCase();
+      if (!/^[A-Z]$/.test(ch)) ch = "#";
+      (groups[ch] = groups[ch] || []).push(t);
+    });
+    var letters = Object.keys(groups).sort(function (a, b) {
+      if (a === "#") return 1;
+      if (b === "#") return -1;
+      return a < b ? -1 : 1;
+    });
+    var html = '<details><summary>英文名称索引 A–Z<span class="hint">' + ALL.length + ' 个术语 · 点击跳到对应卡片</span></summary>';
+    letters.forEach(function (L) {
+      var items = groups[L].slice().sort(function (a, b) {
+        return a.en.toLowerCase() < b.en.toLowerCase() ? -1 : 1;
+      });
+      html += '<div class="idx-group"><div class="idx-letter">' + L + '</div><div class="idx-items">';
+      items.forEach(function (t) {
+        html += '<a href="#' + t.id + '"><span>' + esc(t.en) + '</span><span class="cn">' + esc(t.cn) + "</span></a>";
+      });
+      html += "</div></div>";
+    });
+    html += "</details>";
+    indexEl.innerHTML = html;
+  }
+
   function cardHTML(t, q) {
     return '<article class="card" id="' + t.id + '" data-cat="' + t.catId + '">'
       + "<h4>" + hl(t.cn, q) + "</h4>"
       + '<span class="term-en">' + hl(t.en, q) + "</span>"
       + '<p class="desc">' + hl(t.desc, q) + "</p>"
+      + (t.scene ? '<p class="scene"><b>典型场景</b>' + hl(t.scene, q) + "</p>" : "")
       + '<p class="why"><b>人机协作价值</b>' + hl(t.why, q) + "</p>"
       + "</article>";
   }
@@ -1137,6 +2006,7 @@
     var q = state.q.trim().toLowerCase();
     var parts = [];
     var shown = 0;
+    if (tocEl) tocEl.style.display = (q || state.cat !== "all") ? "none" : "";
 
     CATS.forEach(function (cat) {
       if (state.cat !== "all" && state.cat !== cat.id) return;
@@ -1178,9 +2048,7 @@
     var b = e.target.closest(".chip");
     if (!b) return;
     state.cat = b.getAttribute("data-cat");
-    Array.prototype.forEach.call(chipsEl.children, function (c) {
-      c.setAttribute("aria-pressed", c === b ? "true" : "false");
-    });
+    setChip(state.cat);
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
@@ -1209,9 +2077,7 @@
   document.getElementById("random-btn").addEventListener("click", function () {
     if (state.q || state.cat !== "all") {
       qEl.value = ""; state.q = ""; state.cat = "all";
-      Array.prototype.forEach.call(chipsEl.children, function (c) {
-        c.setAttribute("aria-pressed", c.getAttribute("data-cat") === "all" ? "true" : "false");
-      });
+      setChip("all");
       render();
     }
     var pick = ALL[Math.floor(Math.random() * ALL.length)];
@@ -1231,7 +2097,19 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  indexEl.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    if (state.q || state.cat !== "all") {
+      qEl.value = ""; state.q = ""; state.cat = "all";
+      setChip("all");
+      render();
+    }
+  });
+
   buildChips();
+  buildTOC();
+  buildIndex();
   render();
 })();
 </script>
