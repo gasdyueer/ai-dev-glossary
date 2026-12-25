@@ -392,6 +392,31 @@
     color: var(--muted);
     margin-right: 6px;
   }
+  .card .scene.pitfall b {
+    color: #a16207;
+  }
+  @media (prefers-color-scheme: dark) {
+    .card .scene.pitfall b { color: #e0b25c; }
+  }
+  .card .related {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.66;
+    color: var(--muted);
+  }
+  .card .related b {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    margin-right: 6px;
+  }
+  .card .related a {
+    text-decoration: none;
+    border-bottom: 1px dotted var(--border);
+  }
+  .card .related a:hover {
+    border-bottom-color: var(--accent);
+  }
 
   /* ---------- toc ---------- */
   .toc { margin-top: 26px; }
@@ -596,7 +621,7 @@
 <header class="hero">
   <p class="kicker">AI × SOFTWARE ENGINEERING · 术语速查</p>
   <h1>AI 人机协作<br>软件开发术语手册</h1>
-  <p class="lead">你越懂这些词，就越能用更少的话把 AI 拉到同一个频道上：说得出目标，点得中问题，验得了结果。现已从通用工程术语扩展到前端、游戏、移动端、后端数据库、DevOps、嵌入式、数据与机器学习工程。</p>
+  <p class="lead">你越懂这些词，就越能用更少的话把 AI 拉到同一个频道上：说得出目标，点得中问题，验得了结果。现已从通用工程术语扩展到前端、游戏、移动端、后端数据库、DevOps、嵌入式、数据与机器学习工程，以及 UI 与交互设计。</p>
   <a class="repo-link" href="https://github.com/gasdyueer/ai-dev-glossary" target="_blank" rel="noopener" aria-label="在 GitHub 查看源码仓库 gasdyueer/ai-dev-glossary">
     <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     <span class="rl-text">
@@ -609,7 +634,7 @@
     <span>收录 <b id="stat-terms">—</b> 个术语</span>
     <span><b id="stat-cats">—</b> 个主题</span>
     <span>含中英文对照 · 简明解释 · 典型场景 · 人机协作价值</span>
-    <span>整理日期 2026-12-22</span>
+    <span>整理日期 2026-12-22 · 2026-12-25 增补 UI 与交互设计</span>
   </div>
   <div class="ideas">
     <div class="idea">
@@ -656,7 +681,7 @@
 
 <section class="sources" id="sources">
   <h2>来源与参考</h2>
-  <p class="note">术语的选取与「为什么有助于人机协作」的说明，参考了下列公开资料；概念解释为结合通用软件工程知识的归纳整理，英文名以原文为准。检索方式：Google 搜索 + GitHub 仓库检索（gh api search）。</p>
+  <p class="note">术语的选取与「为什么有助于人机协作」的说明，参考了下列公开资料；概念解释为结合通用软件工程知识的归纳整理，英文名以原文为准。检索方式：Google 搜索 + GitHub 仓库检索（gh api search）；UI 与交互设计部分另参考 Nielsen Norman Group、W3C WAI、Apple 人机界面指南等设计规范站点。</p>
   <ul class="source-list">
     <li>
       <span class="s-title">Martin Fowler · Exploring Generative AI（系列总目录）</span>
@@ -778,11 +803,106 @@
       <span class="s-meta">Android 生命周期、权限、签名等移动端概念</span>
       <a href="https://developer.android.com/docs" target="_blank" rel="noopener">developer.android.com/docs</a>
     </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · 10 Usability Heuristics for User Interface Design</span>
+      <span class="s-meta">十大可用性启发式：识别优于回忆、一致性、错误预防、用户控制与自由等</span>
+      <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">nngroup.com/articles/ten-usability-heuristics</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · Progressive Disclosure</span>
+      <span class="s-meta">Jakob Nielsen, 2006-12-03 · 渐进式披露的原始定义与打印对话框例子</span>
+      <a href="https://www.nngroup.com/articles/progressive-disclosure/" target="_blank" rel="noopener">nngroup.com/articles/progressive-disclosure</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · Memory Recognition and Recall in User Interfaces</span>
+      <span class="s-meta">2024-01-15 · 识别与回忆的区别，以及界面里如何促进「认出」</span>
+      <a href="https://www.nngroup.com/articles/recognition-and-recall/" target="_blank" rel="noopener">nngroup.com/articles/recognition-and-recall</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · Spatial Memory: Why It Matters for UX Design</span>
+      <span class="s-meta">2020-10-11 · 空间记忆要靠稳定的界面布局与重复使用才能形成</span>
+      <a href="https://www.nngroup.com/articles/spatial-memory/" target="_blank" rel="noopener">nngroup.com/articles/spatial-memory</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · Designing Effective Contextual Menus: 10 Guidelines</span>
+      <span class="s-meta">2025-11-28 · 按上下文组织动作的收益与代价，以及 10 条准则</span>
+      <a href="https://www.nngroup.com/articles/contextual-menus-guidelines/" target="_blank" rel="noopener">nngroup.com/articles/contextual-menus-guidelines</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · Accelerators Maximize Efficiency in User Interfaces</span>
+      <span class="s-meta">2024-10-18 · 快捷键与加速器如何兼顾新手和专家</span>
+      <a href="https://www.nngroup.com/articles/ui-accelerators/" target="_blank" rel="noopener">nngroup.com/articles/ui-accelerators</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · User Control and Freedom (Heuristic #3)</span>
+      <span class="s-meta">2020-11-29 · 撤销、重做与清晰的「紧急出口」</span>
+      <a href="https://www.nngroup.com/articles/user-control-and-freedom/" target="_blank" rel="noopener">nngroup.com/articles/user-control-and-freedom</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · Confirmation Dialogs Can Prevent User Errors — If Not Overused</span>
+      <span class="s-meta">2018-02-18 · 确认框何时有用、何时沦为打断</span>
+      <a href="https://www.nngroup.com/articles/confirmation-dialog/" target="_blank" rel="noopener">nngroup.com/articles/confirmation-dialog</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · Designing Empty States in Complex Applications</span>
+      <span class="s-meta">2021-09-19 · 空状态的三条设计准则</span>
+      <a href="https://www.nngroup.com/articles/empty-state-interface-design/" target="_blank" rel="noopener">nngroup.com/articles/empty-state-interface-design</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · Error-Message Guidelines</span>
+      <span class="s-meta">2023-05-14 · 错误提示要可见、可懂、给出下一步</span>
+      <a href="https://www.nngroup.com/articles/error-message-guidelines/" target="_blank" rel="noopener">nngroup.com/articles/error-message-guidelines</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · Skeleton Screens 101</span>
+      <span class="s-meta">2023-06-04 · 骨架屏的类型、作用与适用场合</span>
+      <a href="https://www.nngroup.com/articles/skeleton-screens/" target="_blank" rel="noopener">nngroup.com/articles/skeleton-screens</a>
+    </li>
+    <li>
+      <span class="s-title">W3C WAI-ARIA APG · Developing a Keyboard Interface</span>
+      <span class="s-meta">键盘交互、焦点管理与快捷键的一般约定</span>
+      <a href="https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/" target="_blank" rel="noopener">w3.org/WAI/ARIA/apg/practices/keyboard-interface</a>
+    </li>
+    <li>
+      <span class="s-title">WCAG 2.2 · Target Size (Minimum) / Contrast (Minimum) / Focus Visible</span>
+      <span class="s-meta">W3C · 触控目标 24×24、正文对比度 4.5:1、焦点可见等可检验标准</span>
+      <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">w3.org/WAI/WCAG22/Understanding/target-size-minimum</a>
+    </li>
+    <li>
+      <span class="s-title">Apple Human Interface Guidelines · Undo and Redo / Keyboards</span>
+      <span class="s-meta">Apple · 撤销重做与键盘操作平台约定</span>
+      <a href="https://developer.apple.com/design/human-interface-guidelines/undo-and-redo" target="_blank" rel="noopener">developer.apple.com/design/human-interface-guidelines/undo-and-redo</a>
+    </li>
+    <li>
+      <span class="s-title">Apollo GraphQL Docs · Optimistic mutation results</span>
+      <span class="s-meta">先更新界面、等服务端响应再对齐的乐观更新做法</span>
+      <a href="https://www.apollographql.com/docs/react/performance/optimistic-ui" target="_blank" rel="noopener">apollographql.com/docs/react/performance/optimistic-ui</a>
+    </li>
+    <li>
+      <span class="s-title">React Docs · useOptimistic</span>
+      <span class="s-meta">React 官方 Hook 文档 · 乐观状态的用法与回滚时机</span>
+      <a href="https://react.dev/reference/react/useOptimistic" target="_blank" rel="noopener">react.dev/reference/react/useOptimistic</a>
+    </li>
+    <li>
+      <span class="s-title">VS Code Docs · User Interface（Command Palette）</span>
+      <span class="s-meta">命令面板这一交互入口的典型实现：Ctrl+Shift+P / Ctrl+K 搜命令</span>
+      <a href="https://code.visualstudio.com/docs/getstarted/userinterface" target="_blank" rel="noopener">code.visualstudio.com/docs/getstarted/userinterface</a>
+    </li>
+    <li>
+      <span class="s-title">Don Norman · Affordances and Design（jnd.org）</span>
+      <span class="s-meta">2008-11-17 · 可供性、可感知的可供性与指示物的区分</span>
+      <a href="https://jnd.org/affordances-and-design/" target="_blank" rel="noopener">jnd.org/affordances-and-design</a>
+    </li>
+    <li>
+      <span class="s-title">Nielsen Norman Group · 一致性与规范 / 直接操纵 / 菲茨定律 / 格式塔接近性 / 微交互 / 设计系统 / 模态对话框</span>
+      <span class="s-meta">UI 与交互设计分类中其余条目对应的 NN/g 文章</span>
+      <a href="https://www.nngroup.com/articles/consistency-and-standards/" target="_blank" rel="noopener">nngroup.com/articles/consistency-and-standards</a>
+    </li>
   </ul>
 </section>
 
 <footer>
-  <span>单文件 HTML · 无外部依赖 · 可离线打开 · 14 个主题 · 支持深色模式与打印</span>
+  <span>单文件 HTML · 无外部依赖 · 可离线打开 · 15 个主题 · 支持深色模式与打印</span>
   <span>快捷键：<code>/</code> 聚焦搜索，<code>Esc</code> 清空</span>
   <span class="foot-repo">
     <a class="foot-link" href="https://github.com/gasdyueer/ai-dev-glossary" target="_blank" rel="noopener">
@@ -1953,6 +2073,198 @@
           "讲清指标与分组，AI 才会帮你设计样本量与判定标准。",
           "新功能、新模型上线验证。"]
       ]
+    },
+    {
+      id: "uidesign", num: "15", name: "UI 与交互设计", en: "UI & Interaction Design",
+      intro: "界面怎么让人少想一步：一套从交互原则、反馈状态到组件词汇的语言。",
+      terms: [
+        ["自解释", "Self-Explanatory",
+          "界面不靠说明书，单看控件自己的文案、形态和位置，就知道它能做什么、怎么用、点下去会怎样。靠的是明确的标签和可点性提示（signifier），而不是让用户猜。",
+          "人和 AI 都只能从界面自己写出来的东西理解状态；界面不写明，人就得多花一段话向 AI 解释「这个按钮是干嘛的」。",
+          "按钮用动词而不是清一色的「确定」（「删除这 3 个文件」）；输入框旁标出格式要求；开关旁写清开和关各代表什么；图标配文字标签。",
+          "把「加个问号 tooltip」当自解释；用 placeholder 当标签，一输入就没了；拿只有自己看得懂的图标当入口；默认用户记得上次的规则。",
+          "渐进式披露、上下文感知、无障碍"],
+        ["渐进式披露", "Progressive Disclosure",
+          "默认只露出最常用、最重要的几个选项，把高级或罕用的功能推到第二层（「高级」「更多」），用户主动要的时候再展开。Nielsen 2006 年的概括是：先给少数重要选项，专门的选项按需显现。",
+          "选项越少越不容易看漏，AI 也少在无关项里误操作；复杂能力还在，只是不出现在第一眼。",
+          "打印对话框先给份数和打印机，细节收进「更多设置」；设置页先给开关，详细参数进二级页；长表单拆成多步向导；命令面板默认只列前几条最相关的。",
+          "把重要选项也藏起来导致找不到；一层套一层，点三层才到；用「藏起来」掩盖信息架构没想清楚；展开后整块布局重排。",
+          "自解释、空间连续性、上下文感知、意图驱动"],
+        ["空间连续性", "Spatial Continuity",
+          "同一个功能、同一类内容始终待在同一个位置，界面不因操作路径、模式切换或内容多少而重新洗牌。用户靠空间记忆形成肌肉记忆，闭着眼也知道「那儿有个按钮」。",
+          "位置稳定就是可预测：说「右上角那个」就能被准确理解，人和 AI 的预期才一致；对 AI 来说也少了一层没写出来的位置约定。",
+          "工具栏、侧栏、主操作按钮位置固定；切换标签页时不把控件换位；打开弹层不挤动底层布局；筛选、翻页后分页器仍在原地；切模式只换内容不换骨架。",
+          "为了「智能」按意图把常用操作动态挪位置；内容变长把下方控件顶走（CLS）；不同页面各用一套按钮位置；重构时顺手重排。",
+          "上下文感知、渐进式披露、意图驱动"],
+        ["键盘优先与指令化", "Keyboard-First & Command Palette",
+          "主要操作都能用键盘完成：焦点可见、Tab 顺序合理、菜单项旁标快捷键；再给一个统一的命令入口（Ctrl/⌘+K 调出命令面板），把散落在菜单各处的功能变成能按名字搜、直接执行的「指令」。",
+          "能说出的动作就值得有个命令名：AI 才能实现它、记录它、编排它，操作过程也变成能复现的一句话（「按 Ctrl+K 搜…」）。",
+          "Ctrl+K 全局命令面板；菜单项右侧标快捷键；按 / 聚焦搜索、Esc 退出；焦点环清晰，弹窗关掉后焦点回到原处；快捷键可改，且不和读屏器、系统快捷键打架。",
+          "只做快捷键、不给可发现的入口，新人永远不知道；焦点丢失或困在弹窗里；快捷键冲突；命令面板只能搜功能名，搜不到「改主题」这样的目标。",
+          "无障碍、斜杠命令、渐进式披露"],
+        ["乐观更新", "Optimistic Update",
+          "用户一点下去，界面立刻按「预计成功」先把结果显示出来，不等服务器返回；请求真的失败时再回滚到真实状态，并告诉用户刚才是假装成功的。",
+          "把等待时间藏起来，操作手感即时；对 AI 生成的前端代码，点名「乐观更新 + 失败回滚」它才会写失败路径，否则只写理想流程。",
+          "点赞、收藏、发消息先上屏；删除一条记录先消失，失败再复原；提交表单后按钮先进已完成态；失败时 toast 提示并恢复旧值。",
+          "只做乐观不做回滚，失败后界面和服务器各说各话；计数类数据回滚后对不上；不可逆或涉及钱的操作也先乐观；并发时旧的回滚盖掉新的更新。",
+          "副作用、请求竞态、状态管理、撤销优于确认"],
+        ["撤销优于确认", "Undo over Confirmation",
+          "对可逆的操作，先执行，再给一条随时可退的路：撤销、回收站、版本历史；不要拿「你确定吗？」当第一道防线。确认框只留给真正不可逆、后果严重的操作。",
+          "确认框问多了，用户会闭眼点「确定」，等于没有；有撤销，人敢试，AI 也更适合连续地替人做可逆的操作。",
+          "删除后弹「已删除 · 撤销」；发消息的几秒撤回窗口；批量修改后底部给一次撤销；清空输入框后可以恢复；确认框只留「删除整个项目」这类动作。",
+          "所有操作都加确认框；撤销只支持一步、过期就没了也不提示；以为有确认框就不用做撤销；「确定 / 取消」两个按钮做得一模一样，照样误点。",
+          "乐观更新、护栏、边界条件"],
+        ["边缘状态的同等打磨", "Edge States (Empty / Loading / Error)",
+          "空、加载中、出错、部分成功、无权限、离线、超长文本、只剩一条或一万条——这些正常路径之外的状态，和主流程一样被设计、实现和测试，而不是「以后再补」。",
+          "AI 生成的界面默认只覆盖理想路径；把边缘状态写进验收标准，生成物才不会在真实数据面前垮掉。",
+          "空列表给一句说明和一个下一步按钮；加载用骨架屏而不是无限转圈；错误提示写清原因和怎么办，而不是只给错误码；无权限时说明该找谁；用 0 条、1 条、超长标题、海量数据各过一遍。",
+          "空状态什么都不显示，界面像坏了；错误只写「出错了」；加载态一闪一闪；只在三条精心挑的样本数据上验收。",
+          "边界条件、请求竞态、幂等"],
+        ["上下文感知", "Context Awareness",
+          "界面看此刻的上下文——选中了什么、在哪个页面、之前做过什么、当前模式、时间与设备——只给相关的信息和动作，而不是把所有可能都摊在面前。",
+          "上下文窗口有限，界面先把相关项筛出来，人就不必靠复述「我现在在哪、在改什么」来给 AI 补背景。",
+          "右键菜单只列当前选中对象的操作；按文件类型给建议；编辑区旁边显示「相关」；根据出错位置直接给修复入口；列表沿用当前筛选和排序。",
+          "猜错了上下文又不让改；把上下文当读心术，连基础入口也藏起来；用户不知情就收集上下文数据；上下文一变就整页重排，和空间连续性打架。",
+          "上下文窗口、上下文工程、渐进式披露、空间连续性"],
+        ["意图驱动", "Intent-Driven Design",
+          "界面围着「用户想达成什么」来组织：先让人说出目标，系统负责拆成步骤、挑出该用的界面；而不是让人自己去理解功能菜单是怎么分的。",
+          "这和向 AI 下指令是同一种思维——说目标，不给步骤。界面用意图做入口，人和 AI 的沟通方式就对齐了。",
+          "想改主题就搜「改主题」，直接给出那个开关，而不是逐层找「设置 → 外观 → 主题」；「把这张图裁成 1:1」一个动作完成；对话框按意图路由到对应工具；工具用动词命名。",
+          "只把意图驱动做成一个自然语言输入框，底下还是那套多层菜单；猜错意图后没有别的入口；把意图入口藏成高级功能让人背；用户说「想要更快的网站」就甩出一堆选项让他自己挑。",
+          "用户故事、规格、斜杠命令、渐进式披露"],
+        ["可供性", "Affordance",
+          "事物本身提供的「能被怎样操作」的属性与关系：把手能被拉、按钮能被按、卡片能被拖。Gibson 提出这个词，Norman 把它带进设计领域，并区分了「可感知的可供性」。",
+          "说清「这块的可供性是拖拽」比说「这里感觉不对」具体，AI 才知道要改的是形态和结构，而不是再加一句说明文字。",
+          "按钮做得像按钮（颜色、圆角、阴影）；卡片边缘有抓握柄；滑块有可拖的把手；输入框有光标和边框。",
+          "只靠颜色表达可点击；把装饰做得像按钮；「伪可供性」——看起来能点，其实点不了。",
+          "指示物、自解释、反馈、直接操纵"],
+        ["指示物", "Signifier",
+          "设计者真正能掌控的东西：把「这里能操作」显式标出来的可见线索——按钮的边框与文字、可拖拽处的把手、链接的下划线、焦点环。Norman 的说法是：可供性是物与人的关系，指示物才是我们实际看到的信号。",
+          "指示物就是界面的「自我介绍」；它写清楚了，人和 AI 都不必猜这个控件到底能不能点。",
+          "链接带下划线；图标旁有文字；可拖动区域有手柄；悬停和聚焦时出现提示；输入框旁标出格式要求。",
+          "把提示只放在 hover 里，手机上看不到；图标没有文字也没有 tooltip；把「加了阴影」当成可点击性本身。",
+          "可供性、自解释、焦点管理、无障碍"],
+        ["识别优于回忆", "Recognition over Recall",
+          "让人「认出来」，而不是「背下来」：把选项、历史、示例和上下文摆在眼前，别要求用户记住上次的路径、命令或参数。这是 Nielsen 十大可用性启发式的第 6 条。",
+          "可选项本身就是给 AI 的上下文——把候选列出来，人和 AI 就在同一张清单上挑，而不是靠记忆复述。",
+          "下拉建议与自动补全；最近使用与草稿；命令面板列出全部命令；日期用选择器而不是手输；输入框给示例。",
+          "让用户背快捷键和路径；历史记录用完就丢；候选项藏在三层菜单里；只给空白输入框让人自己回忆格式。",
+          "自解释、键盘优先与指令化、渐进式披露、心智模型"],
+        ["反馈", "Feedback",
+          "每一次操作之后，系统都要告诉用户发生了什么：收到了、正在处理、成功了还是失败了。Nielsen 的第一条启发式「系统状态的可见性」说的就是它。",
+          "没有反馈的界面，人和 AI 都不知道上一步到底生效没有，只能靠猜；有反馈，出错才有据可查。",
+          "按钮的按下态与加载态；保存成功提示；进度条与百分比；行内校验；操作可撤销的提示。",
+          "静默失败；点了没反应；加载中不说明还在不在跑；把按钮禁用了却不解释原因。",
+          "乐观更新、按钮状态、错误提示、边缘状态的同等打磨"],
+        ["心智模型", "Mental Model",
+          "用户心里对「这个系统怎么运转」的那套假设：文件在文件夹里、回收站是「暂时删除」、草稿会自动保存。界面越贴合已有心智模型，学得越快。",
+          "把心智模型写下来，才能和 AI 对齐：「把内容当成一棵可折叠的树来设计」比描述十个页面更省口舌。",
+          "沿用用户熟悉的类比；新概念配一句说明；自动保存这类「看不见的行为」要有提示；拆开的功能按用户的心智分组。",
+          "把自己脑子里的模型当成用户的模型；新交互没有类比又不解释；界面行为和用户预期相反还装作没事。",
+          "自解释、一致性、可供性、渐进式披露"],
+        ["一致性", "Consistency and Standards",
+          "同一件事在全站用同一套说法、同一个位置、同一种样式，并尽量跟随平台惯例和用户在其他应用里的经验（Nielsen 启发式第 4 条）。",
+          "命名和位置统一，人和 AI 才能用同一个词指同一件事，提示词里不用来回换说法。",
+          "同一个动作只用一个标签（删除就不混用「移除」「删掉」）；同类按钮在同一位置；遵循平台约定（Esc 关闭、Ctrl+C 复制）。",
+          "把「一致」理解成所有页面长得一样；为了创新违背惯例；同一个图标在不同页面含义不同。",
+          "空间连续性、设计系统、指示物"],
+        ["错误预防", "Error Prevention",
+          "比好的报错更好的，是根本不让错误发生：约束输入、给合理默认值、不可用的操作提前禁用、破坏性动作给确认或撤销（Nielsen 启发式第 5 条）。",
+          "把约束写成规则，AI 才能把它落成表单校验和状态禁用，而不是等事情发生后再补报错。",
+          "日期用选择器而不是手输；「移到回收站」和「永久删除」分开；输入时实时校验；默认值是大多数人的选择。",
+          "靠红字事后报错来「防止」错误；按钮禁用了却不说明为什么；约束太多反而卡住用户。",
+          "错误提示、撤销优于确认、边界条件"],
+        ["错误提示", "Error Message",
+          "出错时要说清三件事：发生了什么、为什么、下一步怎么办。别只丢错误码，也别责怪用户。",
+          "报错文本直接决定人能不能把问题转述给 AI——「EACCES: permission denied」比「出错了」有用得多。",
+          "就地提示加具体原因和修复按钮；保留用户已填的内容；错误码放进可展开的详情；必要时给一键重试。",
+          "只显示「Error: undefined」；弹窗打断；整屏红色铺满；一出错就清空表单让用户重来。",
+          "错误预防、边缘状态的同等打磨、反馈"],
+        ["空状态", "Empty State",
+          "列表、面板还没有内容时，那块地方也该有设计：一句话说明为什么空、可以做什么，以及一个直接开始的按钮。",
+          "空状态是 AI 生成界面时最常漏的地方；把它写进验收清单，它才会被当成正经界面来做。",
+          "首次使用给引导和示例数据；筛选无结果时给「清空筛选」；全部已读时给一句轻量的确认文案。",
+          "空白一片，界面像坏了；只写「暂无数据」不给下一步；把「空」和「加载中」画成同一个样子。",
+          "边缘状态的同等打磨、骨架屏、错误提示"],
+        ["骨架屏", "Skeleton Screen",
+          "内容还没到时，先用和真实布局相似的灰色占位块撑出页面结构，让人感觉加载更快、更稳。",
+          "提前给出结构，数据到达时页面不会整块跳动；AI 写加载态时知道什么时候该用骨架而不是转圈。",
+          "列表、卡片流的首屏；详情页的主体；加载耗时超过几百毫秒时；配合淡入让替换更自然。",
+          "骨架和真实布局对不上，加载完又跳一次；只有一瞬的加载也闪一下骨架；把骨架动画做得很重。",
+          "边缘状态的同等打磨、反馈、核心网页指标"],
+        ["焦点管理", "Focus Management",
+          "用键盘或读屏器时，「焦点」在哪就决定了你在操作谁。弹窗打开时把焦点移进去、关掉后送回原处、Tab 顺序符合阅读顺序，是键盘可用的底线。",
+          "焦点是键盘操作里唯一的「当前位置」；漏了它，键盘优先就只是说说而已。",
+          "弹窗打开时自动聚焦第一个输入框；Esc 关闭后焦点回到触发按钮；Tab 顺序和视觉顺序一致；不在当前区域的可聚焦元素及时移出。",
+          "焦点陷阱：进得去出不来；弹窗关掉后焦点丢回页面顶部；用 div 做按钮导致拿不到焦点；看不到焦点在哪。",
+          "键盘优先与指令化、无障碍、指示物"],
+        ["触控目标尺寸", "Touch Target Size",
+          "可点击的区域要足够大，别让人点不中。常见下限：iOS 44×44pt、Android 48×48dp；WCAG 2.2 的 AA 要求至少 24×24 CSS 像素。",
+          "说得出数字，AI 才会把按钮和周围间距一起放大，而不是只把图标放大。",
+          "移动端主按钮；列表行右侧的小图标用内边距扩大热区；相邻的「删除」和「收藏」拉开距离。",
+          "图标 24px、热区也只有 24px；两个可点元素紧贴在一起；桌面端按钮做得又小又挤。",
+          "菲茨定律、无障碍、对比度"],
+        ["对比度", "Color Contrast",
+          "文字和背景的明暗差要够大才看得清。WCAG AA 要求正文至少 4.5:1，大号文字 3:1；图标、边框、焦点环这类非文本元素也要有 3:1。",
+          "报得出比例，AI 才会算出具体色值，而不是回你一句「颜色加深一点」。",
+          "用浏览器开发者工具或对比度工具核算；禁用态和占位文字也要清楚；深色模式单独校验，不是把浅色直接反转。",
+          "只用颜色区分状态；浅灰提示文字对比度不到 2:1；深色模式套用浅色配色。",
+          "无障碍、触控目标尺寸、焦点管理"],
+        ["按钮状态", "Button States",
+          "一个按钮至少有正常、悬停、按下、聚焦、禁用、加载中几种状态，每种都要给出明确的视觉反馈。",
+          "把状态列成清单，AI 生成组件时才不会只写一个静态按钮；状态没设计全，用户就会怀疑自己点了没。",
+          "提交按钮按下后进入加载态并禁用，防止重复提交；禁用时说明为什么不可用；聚焦状态和悬停状态分开做。",
+          "禁用态浅到看不清；加载态没有文案；悬停样式在触屏上没意义；按下态和正常态长得一样。",
+          "反馈、焦点管理、乐观更新"],
+        ["微交互", "Microinteraction",
+          "围绕单个小任务的细节设计：一次点赞的弹动、开关拨动的手感、复制成功的提示。Dan Saffer 把它拆成触发、规则、反馈、循环与模式四部分。",
+          "微交互是最容易被 AI「写个大概」的地方；说出它的四段结构，才好逐段验收。",
+          "点赞时的小弹动；开关切换的位移；下拉刷新；表单出错时输入框轻微晃动——都要克制。",
+          "动效喧宾夺主、拖慢操作；装饰和状态不同步；忽略系统的「减少动态效果」偏好。",
+          "反馈、按钮状态、骨架屏"],
+        ["直接操纵", "Direct Manipulation",
+          "不通过命令或表单，而是直接对界面上的对象动手：把文件拖进文件夹、拉滑块、把卡片拖到另一列。Shneiderman 的经典概念，特点是所见即所得、操作可逆、反馈即时。",
+          "直接操纵省去了「说出来」这一层；但要能被描述清楚，才可能被复制成指令，也才有键盘替代。",
+          "拖拽排序；拖动调整列宽；在画布上拖节点；把图片拖进上传框；就地编辑文字。",
+          "能拖但没有提示（看不出来能拖）；拖错了不能撤销；没有键盘替代；拖拽目标和滚动抢手势。",
+          "可供性、指示物、撤销优于确认、无障碍"],
+        ["菲茨定律", "Fitts's Law",
+          "指向一个目标所需的时间，和目标的大小成反比、和距离成正比：又大又近的目标最好点。推论是把常用操作做近做大，把危险操作放远。",
+          "用定律讲清「常用操作要放大放近」，比只说「体验不好」更容易让 AI 改对方向。",
+          "主按钮比次要按钮大；移动端的主要操作放底部；删除远离保存；屏幕边缘和角落最容易点中。",
+          "相邻按钮太近导致误点；「确认删除」和「保存」并排；一排又小又密的图标按钮。",
+          "触控目标尺寸、直接操纵、错误预防"],
+        ["格式塔原理", "Gestalt Principles",
+          "人眼会把相近、相邻、相似、被共同轮廓包住的元素自动看成一组的规律：接近性、相似性、连续性、闭合性、共同区域等。",
+          "用格式塔的词描述布局（「这些字段在视觉上该成一组」），AI 才知道该调的是间距和分组，而不是再加一圈边框。",
+          "表单标签靠近自己的输入框、离下一个字段远一点；用留白分组；卡片把同类信息收在一起。",
+          "用边框和分割线解决所有分组问题；间距不等让人读错归属；长得相似的元素功能却完全不同。",
+          "空间连续性、一致性、自解释"],
+        ["模态与非模态", "Modal vs Nonmodal Dialog",
+          "模态对话框会挡住其他操作，必须处理完才能走；非模态不打断当前工作。经验法则是：需要用户注意、必须做个决定时用模态；辅助信息用非模态。",
+          "「这个提示要不要做成弹窗」是 AI 生成界面时的高频判断；说清模态与否，它才不会随手弹一个 modal。",
+          "必须确认的删除用模态；帮助、通知、工具面板用非模态；模态要能 Esc 关闭，焦点要收在对话框内。",
+          "滥用模态打断流程；弹窗套弹窗；模态没有关闭出口；该用模态的多步流程做成非模态，结果用户忘了自己在干嘛。",
+          "焦点管理、撤销优于确认、错误提示"],
+        ["多步向导", "Wizard",
+          "把复杂任务拆成一步一步的流程：每步只问必要的信息，告诉用户现在在哪、还剩几步，允许后退。",
+          "拆步就是拆上下文——每一步都短而明确，人和 AI 都不容易漏掉条件。",
+          "首次配置、注册、下单结算、导出设置；顶部显示步骤条，允许「上一步」。",
+          "步骤太多；不能后退；几步问的是同一件事；不显示进度，用户不知道还有多远。",
+          "渐进式披露、错误预防、空状态"],
+        ["设计系统", "Design System",
+          "把可复用的组件、样式规范、设计令牌、使用准则和它们的代码实现放在一起维护，让所有页面用同一套零件拼出来。",
+          "设计系统是把界面约定变成一个 AI 能直接读的库：让它复用组件，而不是每个页面临时写一套。",
+          "组件库（按钮、输入框、弹窗）；每个组件的用法和禁用情形；设计稿与代码库同步；Storybook 预览。",
+          "只有组件没有准则；设计稿和代码各一套；组件不可改导致到处覆盖样式；没有文档也没有维护人。",
+          "设计令牌、一致性、组件"],
+        ["设计令牌", "Design Tokens",
+          "把颜色、字体、间距、圆角、阴影这些设计决定变成有名字的变量（如 color-text-muted、space-4），在设计工具和代码里共用同一个来源；W3C Design Tokens 格式正在推动统一的表示方式。",
+          "命名一致后，说「改成 --accent 那个 token」比描述色值省字，改一处全站生效。",
+          "主题切换只换 token；同一套间距梯度；品牌色只改动一个变量；浅色、深色共用一套语义命名。",
+          "到处硬编码色值；token 命名不表达用途（只有 blue-500）；token 多到没人记得住；设计和代码两套值不同步。",
+          "设计系统、一致性、命名"]
+      ]
     }
   ];
 
@@ -1962,9 +2274,10 @@
     cat.terms.forEach(function (t, ti) {
       var item = {
         cn: t[0], en: t[1], desc: t[2], why: t[3], scene: t[4] || "",
+        pitfall: t[5] || "", related: t[6] || "",
         catId: cat.id, catName: cat.name,
         id: "t-" + cat.id + "-" + (ti + 1),
-        hay: (t[0] + " " + t[1] + " " + t[2] + " " + t[3] + " " + (t[4] || "") + " " + cat.name + " " + cat.en).toLowerCase()
+        hay: (t[0] + " " + t[1] + " " + t[2] + " " + t[3] + " " + (t[4] || "") + " " + (t[5] || "") + " " + (t[6] || "") + " " + cat.name + " " + cat.en).toLowerCase()
       };
       cat.list = cat.list || [];
       cat.list.push(item);
@@ -1973,6 +2286,9 @@
     cat.total = cat.terms.length;
     CATS.push(cat);
   });
+
+  var BY_NAME = {};
+  ALL.forEach(function (t) { BY_NAME[t.cn] = t; });
 
   var app = document.getElementById("app");
   var chipsEl = document.getElementById("chips");
@@ -2056,12 +2372,23 @@
     indexEl.innerHTML = html;
   }
 
+  function relatedHTML(str, q) {
+    return str.split("、").map(function (name) {
+      name = name.trim();
+      var target = BY_NAME[name];
+      if (!target) return hl(name, q);
+      return '<a href="#' + target.id + '" data-jump="1">' + hl(name, q) + "</a>";
+    }).join("、");
+  }
+
   function cardHTML(t, q) {
     return '<article class="card" id="' + t.id + '" data-cat="' + t.catId + '">'
       + "<h4>" + hl(t.cn, q) + "</h4>"
       + '<span class="term-en">' + hl(t.en, q) + "</span>"
       + '<p class="desc">' + hl(t.desc, q) + "</p>"
       + (t.scene ? '<p class="scene"><b>典型场景</b>' + hl(t.scene, q) + "</p>" : "")
+      + (t.pitfall ? '<p class="scene pitfall"><b>常见误区</b>' + hl(t.pitfall, q) + "</p>" : "")
+      + (t.related ? '<p class="related"><b>相关术语</b>' + relatedHTML(t.related, q) + "</p>" : "")
       + '<p class="why"><b>人机协作价值</b>' + hl(t.why, q) + "</p>"
       + "</article>";
   }
@@ -2106,6 +2433,24 @@
       qEl.value = ""; state.q = ""; render(); qEl.focus();
     });
   }
+
+  // 相关术语跳转：被筛选隐藏时先清空筛选，再滚动并高亮目标卡片
+  app.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[data-jump]") : null;
+    if (!a) return;
+    e.preventDefault();
+    var id = (a.getAttribute("href") || "").slice(1);
+    if (state.q || state.cat !== "all") {
+      qEl.value = ""; state.q = ""; state.cat = "all"; setChip("all"); render();
+    }
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+  });
 
   // events
   chipsEl.addEventListener("click", function (e) {
